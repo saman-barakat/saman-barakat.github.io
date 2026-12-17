@@ -24,8 +24,8 @@ export const profile = {
   /** Replace the file in /public/cv/ to update the downloadable CV. */
   cvUrl: '/cv/Saman_Barakat_CV.pdf',
 
-  /** Small "currently" line shown in the hero. Set to '' to hide. */
-  currently: 'AI Engineer / Research Collaborator at BCN-AIM, University of Barcelona',
+  /** Small status line with a green dot above your name (links to Contact). Set to '' to hide. */
+  currently: 'Open to new AI Engineering roles & research collaborations',
 
   intro:
     'I am an AI Engineer and researcher working at the intersection of software engineering, artificial intelligence, large language models, and intelligent software systems. My work combines academic research with practical software development, focusing on building reliable, intelligent, and useful applications.',
@@ -34,9 +34,9 @@ export const profile = {
   bio: [
     'I am an AI Engineer and researcher based in Seville, Spain. My background is in computer science and software engineering, and my work sits where rigorous engineering meets modern AI: large language models, retrieval-augmented generation, and the intelligent systems built around them.',
     'I completed my PhD in Computer Science at the University of Seville as a member of the SCORE Lab. My doctoral research focused on automating the management of inter-parameter dependencies in Web APIs, with the goal of making API-based systems more reliable and easier to maintain. That work produced the IDL Tool Suite — including new analysis operations in IDLReasoner, the IDLGen code generator and the IDLPlayground online platform — together with extensions for industrial tools such as Spring Cloud Gateway and OpenAPI Generator, and publications at venues including ICSOC and in journals such as SoftwareX.',
-    'As a Postdoctoral Researcher at SCORE Lab, I studied how large language models can support software engineering and software testing, through systematic experimentation and evaluation and in collaboration with PhD researchers on peer-reviewed work. I now also work as an AI Engineer and Research Collaborator with BCN-AIM at the University of Barcelona, building a Retrieval-Augmented Generation system for knowledge-intensive technical guidelines — from document processing and embeddings to vector retrieval and systematic evaluation of retrieval strategies.',
+    'As a Postdoctoral Researcher at SCORE Lab, I studied how large language models can support software engineering and software testing, through systematic experimentation and evaluation and in collaboration with PhD researchers on peer-reviewed work. Most recently, I worked as an AI Engineer and Research Collaborator with BCN-AIM at the University of Barcelona, where I built a Retrieval-Augmented Generation system for knowledge-intensive technical guidelines — from document processing and embeddings to vector retrieval and systematic evaluation of retrieval strategies.',
     'Before moving to Spain, I spent more than a decade teaching at university level in Iraq: as a Teaching Assistant and later Lecturer at the University of Duhok, and as a Lecturer at the University of Zakho. I taught object-oriented programming, algorithms and advanced programming, supervised undergraduate theses, and published on algorithm performance, Java iteration methods and microservices.',
-    'Today my interest is in turning AI research into dependable software: well-evaluated LLM and RAG applications, AI-assisted software testing, agents that use tools responsibly, and APIs that are specified precisely enough for machines to reason about them.',
+    'My interest is in turning AI research into dependable software: well-evaluated LLM and RAG applications, AI-assisted software testing, agents that use tools responsibly, and APIs that are specified precisely enough for machines to reason about them. I am currently open to new AI Engineering positions and research collaborations.',
   ],
 
   /** Languages you speak (shown on the About page). */

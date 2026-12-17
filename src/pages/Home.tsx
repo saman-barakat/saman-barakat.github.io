@@ -32,13 +32,16 @@ function Hero() {
       <div className="container-page relative grid grid-cols-1 items-center gap-12 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-28 lg:pt-24">
         <div className="min-w-0">
           {profile.currently && (
-            <motion.p {...item(0)} className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur">
+            <motion.div {...item(0)} className="mb-6">
+            <Link to="/contact" className="inline-flex max-w-full items-center gap-2 rounded-2xl border text-left leading-snug sm:rounded-full border-border bg-surface/80 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur transition-colors hover:border-emerald-500/50 hover:text-fg">
               <span className="relative flex size-2 shrink-0">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
               </span>
-              <span className="truncate">{profile.currently}</span>
-            </motion.p>
+              <span>{profile.currently}</span>
+              <ArrowRight size={13} className="shrink-0" aria-hidden />
+            </Link>
+            </motion.div>
           )}
           <motion.h1 {...item(1)} className="text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
             {profile.name}
