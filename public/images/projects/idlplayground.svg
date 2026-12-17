@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustration of an online playground for API dependencies"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1b33"/><stop offset="1" stop-color="#0a1222"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#16243d" stroke-width="1"/></pattern></defs><rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#grid)"/>
+<rect x="80" y="60" width="640" height="330" rx="16" fill="#0f2240" stroke="#1e3a5f"/>
+<rect x="80" y="60" width="640" height="44" rx="16" fill="#132b4d"/><rect x="80" y="88" width="640" height="16" fill="#132b4d"/>
+<circle cx="106" cy="82" r="6" fill="#334155"/><circle cx="126" cy="82" r="6" fill="#334155"/><circle cx="146" cy="82" r="6" fill="#334155"/>
+<rect x="250" y="71" width="300" height="22" rx="11" fill="#0b1b33"/><text x="400" y="87" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#64748b">idl playground</text>
+<line x1="400" y1="104" x2="400" y2="390" stroke="#1e3a5f"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="14"><g fill="#475569"><text x="100" y="145">1</text><text x="100" y="175">2</text><text x="100" y="205">3</text><text x="100" y="235">4</text></g>
+<text x="125" y="145" fill="#e2e8f0"><tspan fill="#22d3ee">ZeroOrOne</tspan>(a, b);</text><text x="125" y="175" fill="#e2e8f0"><tspan fill="#22d3ee">AllOrNone</tspan>(c, d);</text><text x="125" y="205" fill="#e2e8f0">e <tspan fill="#22d3ee">&gt;</tspan> f;</text><rect x="125" y="221" width="2" height="18" fill="#22d3ee"/>
+<text x="425" y="145" fill="#64748b">result</text><text x="425" y="180" fill="#a5f3fc">✓ consistent</text><text x="425" y="210" fill="#cbd5e1">dead params: none</text><text x="425" y="240" fill="#cbd5e1">valid requests: 12</text></g>
+<circle cx="660" cy="330" r="30" fill="#0891b2"/><path d="M652 316 L674 330 L652 344 Z" fill="#ecfeff"/>
+</svg>

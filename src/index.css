@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ─────────────────────────────────────────────
+   Change the palette here; every component uses these tokens. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --border: #dfe4ec;
+  --fg: #0d1626;
+  --muted: #4f5b6d;
+  --subtle: #7a8597;
+  --accent: #1d5fd1;        /* blue */
+  --accent-2: #0e8fa8;      /* cyan */
+  --accent-soft: #e6eefc;
+  --navy: #0b1b33;
+  --ring: #1d5fd1;
+  --grid: rgba(13, 22, 38, 0.045);
+}
+.dark {
+  --bg: #0a111e;
+  --surface: #101a2b;
+  --surface-2: #152137;
+  --border: #1f2c44;
+  --fg: #e8edf5;
+  --muted: #a3afc2;
+  --subtle: #74819a;
+  --accent: #5b9bff;
+  --accent-2: #2fd0e6;
+  --accent-soft: #14284a;
+  --navy: #0b1b33;
+  --ring: #5b9bff;
+  --grid: rgba(148, 170, 210, 0.05);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --color-navy: var(--navy);
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Sora Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Smooth colour change when the theme is toggled (class added briefly by JS). */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease !important;
+}
+
+.bg-grid {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility eyebrow {
+  @apply font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-2;
+}
+
+@utility card {
+  @apply rounded-2xl border border-border bg-surface;
+}
+
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-border bg-surface-2/60 px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-2;
+}
+@utility btn-primary {
+  @apply btn bg-fg text-bg hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/15;
+}
+@utility btn-accent {
+  @apply btn bg-accent text-white hover:-translate-y-0.5 hover:brightness-110 dark:text-[#06101f];
+}
+@utility btn-ghost {
+  @apply btn border border-border bg-surface text-fg hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent;
+}
+@utility btn-sm {
+  @apply min-h-9 rounded-lg px-3 py-1.5 text-xs;
+}
+
+/* Inputs */
+@utility field {
+  @apply w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
+}
+
+/* ── Markdown article styles ── */
+.prose-article {
+  @apply prose prose-slate max-w-none dark:prose-invert;
+  --tw-prose-links: var(--accent);
+  --tw-prose-invert-links: var(--accent);
+  --tw-prose-pre-bg: #0c1628;
+  --tw-prose-invert-pre-bg: #070d18;
+}
+.prose-article :where(h2, h3) {
+  @apply font-display scroll-mt-24;
+}
+.prose-article :where(pre) {
+  @apply rounded-xl border border-white/5 text-[13px] leading-relaxed;
+}
+.prose-article :where(code):not(pre code) {
+  @apply rounded-md bg-surface-2 px-1.5 py-0.5 font-normal text-fg before:content-none after:content-none;
+}
+.prose-article :where(blockquote) {
+  @apply rounded-r-xl border-l-accent bg-accent-soft/50 py-1 not-italic text-fg;
+}
+.prose-article :where(table) {
+  @apply block overflow-x-auto text-sm;
+}
+.prose-article :where(img) {
+  @apply rounded-xl border border-border;
+}
+
+/* highlight.js theme (works on the dark code background in both modes) */
+.hljs { color: #d6deeb; background: transparent; }
+.hljs-comment, .hljs-quote { color: #6b7a96; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-literal { color: #7cc4ff; }
+.hljs-string, .hljs-attr, .hljs-template-variable { color: #a5e8c6; }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: #f7c37a; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: #67e8f9; }
+.hljs-type, .hljs-class .hljs-title, .hljs-params { color: #e2c6ff; }
+.hljs-meta, .hljs-variable { color: #ffb4a2; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.prose-article :where(blockquote p:first-of-type)::before,
+.prose-article :where(blockquote p:last-of-type)::after {
+  content: none;
+}
