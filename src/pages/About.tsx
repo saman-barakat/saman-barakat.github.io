@@ -19,8 +19,8 @@ export default function About() {
     <>
       <PageHeader
         eyebrow="About"
-        title="Research rigour, engineering practice"
-        description="From university teaching and a PhD on Web API dependencies to building LLM and RAG systems today."
+        title="Engineering AI systems with research rigour"
+        description="Building LLM and RAG systems today, grounded in a PhD on making Web APIs precise enough for machines to reason about."
       />
 
       {/* Biography */}

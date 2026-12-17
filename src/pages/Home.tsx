@@ -4,6 +4,8 @@ import { ArrowRight, BookOpen, Download, FolderGit2, Mail, MapPin } from 'lucide
 import { highlights, interests, profile, socialLinks } from '../data/profile';
 import { projects } from '../data/projects';
 import { publications } from '../data/publications';
+import { posts } from '../lib/blog';
+import BlogCard from '../components/BlogCard';
 import { getIcon } from '../lib/icons';
 import { useSeo } from '../hooks/useSeo';
 import HeroBackground from '../components/HeroBackground';
@@ -15,7 +17,7 @@ import { Reveal, SectionHeading } from '../components/ui';
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function fillTokens(v: string) {
-  return v.replace('{publications}', String(publications.length)).replace('{projects}', String(projects.length));
+  return v.replace('{publications}', String(publications.length)).replace('{projects}', String(projects.length)).replace('{posts}', String(posts.length));
 }
 
 function Hero() {
@@ -115,7 +117,7 @@ function Hero() {
                 <BookOpen size={16} aria-hidden />
               </span>
               <span className="text-xs leading-tight">
-                <span className="block font-semibold text-fg">PhD, Software Eng.</span>
+                <span className="block font-semibold text-fg">PhD, Computer Science</span>
                 <span className="text-subtle">University of Seville</span>
               </span>
             </div>
@@ -216,8 +218,32 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Latest writing */}
+      {posts.length > 0 && (
+        <section className="border-t border-border bg-surface/40 py-24">
+          <div className="container-page">
+            <SectionHeading
+              eyebrow="Writing"
+              title="Latest articles"
+              action={
+                <Link to="/blog" className="btn-ghost shrink-0">
+                  All Articles <ArrowRight size={16} aria-hidden />
+                </Link>
+              }
+            />
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.slice(0, 3).map((p, i) => (
+                <Reveal key={p.slug} delay={i * 0.05}>
+                  <BlogCard post={p} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* CTA */}
-      <section className="container-page">
+      <section className="container-page pt-24">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center text-white sm:px-12">
             <div className="bg-grid absolute inset-0 opacity-60 [--grid:rgba(255,255,255,0.05)]" aria-hidden />

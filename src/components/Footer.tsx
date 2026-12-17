@@ -17,7 +17,7 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer">
           <p className="eyebrow mb-3">Navigate</p>
-          <ul className="grid grid-cols-2 gap-y-2 text-sm">
+          <ul className="grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-6 gap-y-2 text-sm">
             {navItems.map((n) => (
               <li key={n.to}>
                 <Link to={n.to} className="text-muted hover:text-fg">

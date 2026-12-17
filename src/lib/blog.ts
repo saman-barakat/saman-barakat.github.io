@@ -15,6 +15,7 @@ for (const [path, content] of Object.entries(files)) {
 
 export interface BlogPost extends BlogPostMeta {
   content: string;
+  /** 0 for external posts (reading time unknown) */
   readingMinutes: number;
 }
 
@@ -22,6 +23,7 @@ export const posts: BlogPost[] = blogPosts
   .filter((p) => !p.draft)
   .map((p) => {
     const content = bySlug[p.slug];
+    if (p.externalUrl) return { ...p, content: '', readingMinutes: content ? readingTime(content) : 0 };
     if (content === undefined && import.meta.env.DEV) {
       console.warn(`[blog] No Markdown file found for slug "${p.slug}" (expected src/content/blog/${p.slug}.md)`);
     }
@@ -31,4 +33,9 @@ export const posts: BlogPost[] = blogPosts
 
 export function getPost(slug: string): BlogPost | undefined {
   return posts.find((p) => p.slug === slug);
+}
+
+/** Where a post's card should link to. */
+export function postHref(p: BlogPostMeta): { href: string; external: boolean } {
+  return p.externalUrl ? { href: p.externalUrl, external: true } : { href: `/blog/${p.slug}`, external: false };
 }

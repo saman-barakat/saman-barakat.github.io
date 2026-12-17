@@ -33,10 +33,24 @@ export default function BlogPost() {
   useSeo({ title: post?.title ?? 'Article not found', description: post?.description, path: `/blog/${slug}` });
 
   if (!post) return <NotFound />;
+  if (post.externalUrl) {
+    return (
+      <section className="container-page grid min-h-[50vh] place-items-center py-24 text-center">
+        <div>
+          <p className="eyebrow">{post.publisher ?? 'Medium'}</p>
+          <h1 className="mt-3 max-w-2xl text-3xl font-semibold">{post.title}</h1>
+          <a href={post.externalUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8">
+            Read the article <ArrowRight size={16} aria-hidden />
+          </a>
+        </div>
+      </section>
+    );
+  }
 
-  const idx = posts.findIndex((p) => p.slug === post.slug);
-  const newer = posts[idx - 1];
-  const older = posts[idx + 1];
+  const local = posts.filter((p) => !p.externalUrl);
+  const idx = local.findIndex((p) => p.slug === post.slug);
+  const newer = local[idx - 1];
+  const older = local[idx + 1];
 
   return (
     <article className="pb-8">

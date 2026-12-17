@@ -28,7 +28,9 @@ const routes = [
   '/blog',
   '/contact',
   ...slugsFrom('src/data/projects.ts').map((s) => `/projects/${s}`),
-  ...slugsFrom('src/data/blog.ts').filter((s) => !draftSlugs.includes(s)).map((s) => `/blog/${s}`),
+  ...slugsFrom('src/data/blog.ts')
+    .filter((s) => !draftSlugs.includes(s) && existsSync(join(root, 'src/content/blog', `${s}.md`)))
+    .map((s) => `/blog/${s}`),
 ];
 
 const html = readFileSync(join(dist, 'index.html'), 'utf8');

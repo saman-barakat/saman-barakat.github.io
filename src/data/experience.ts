@@ -86,7 +86,7 @@ export const experience: ExperienceItem[] = [
 /** Education — newest first. */
 export const education: EducationItem[] = [
   {
-    degree: 'PhD in Software Engineering',
+    degree: 'PhD in Computer Science',
     institution: 'University of Seville',
     location: 'Seville, Spain',
     start: '04/2021',

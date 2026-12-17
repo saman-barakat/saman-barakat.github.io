@@ -123,7 +123,11 @@ export interface BlogPostMeta {
   category: string;
   tags: string[];
   image?: string;
-  /** Mark sample posts so they are clearly labelled on the site. Remove when publishing real posts. */
+  /** Link to the article on another site (e.g. Medium). When set, no Markdown file is needed. */
+  externalUrl?: string;
+  /** Where the external article is published, e.g. 'Medium', 'ITNEXT' */
+  publisher?: string;
+  /** Mark sample posts so they are clearly labelled on the site. */
   example?: boolean;
   /** Set to true to hide a post without deleting it */
   draft?: boolean;

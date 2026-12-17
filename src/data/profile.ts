@@ -10,9 +10,9 @@ export const profile = {
   name: 'Saman Barakat',
   firstName: 'Saman',
   /** Shown under your name in the hero. */
-  roles: ['Software Engineering Researcher', 'AI Engineer', 'LLM & RAG Developer'],
+  roles: ['AI Engineer', 'LLM & RAG Systems', 'PhD in Computer Science'],
   /** Short label used in the header and page titles. */
-  shortTitle: 'Software Engineering Researcher & AI Engineer',
+  shortTitle: 'AI Engineer & Researcher',
   location: 'Seville, Spain',
   email: 'saman.barakat@gmail.com',
   siteUrl: 'https://saman-barakat.github.io/',
@@ -28,12 +28,12 @@ export const profile = {
   currently: 'AI Engineer / Research Collaborator at BCN-AIM, University of Barcelona',
 
   intro:
-    'I am a Software Engineering researcher and AI Engineer working at the intersection of software engineering, artificial intelligence, large language models, and intelligent software systems. My work combines academic research with practical software development, focusing on building reliable, intelligent, and useful applications.',
+    'I am an AI Engineer and researcher working at the intersection of software engineering, artificial intelligence, large language models, and intelligent software systems. My work combines academic research with practical software development, focusing on building reliable, intelligent, and useful applications.',
 
   /** About page biography. Each item is a paragraph. */
   bio: [
-    'I am a Software Engineering researcher and AI Engineer based in Seville, Spain. My background is in software engineering and computer science, and my work sits where rigorous engineering meets modern AI: large language models, retrieval-augmented generation, and the intelligent systems built around them.',
-    'I completed my PhD in Software Engineering at the University of Seville as a member of the SCORE Lab. My doctoral research focused on automating the management of inter-parameter dependencies in Web APIs, with the goal of making API-based systems more reliable and easier to maintain. That work produced the IDL Tool Suite — including new analysis operations in IDLReasoner, the IDLGen code generator and the IDLPlayground online platform — together with extensions for industrial tools such as Spring Cloud Gateway and OpenAPI Generator, and publications at venues including ICSOC and in journals such as SoftwareX.',
+    'I am an AI Engineer and researcher based in Seville, Spain. My background is in computer science and software engineering, and my work sits where rigorous engineering meets modern AI: large language models, retrieval-augmented generation, and the intelligent systems built around them.',
+    'I completed my PhD in Computer Science at the University of Seville as a member of the SCORE Lab. My doctoral research focused on automating the management of inter-parameter dependencies in Web APIs, with the goal of making API-based systems more reliable and easier to maintain. That work produced the IDL Tool Suite — including new analysis operations in IDLReasoner, the IDLGen code generator and the IDLPlayground online platform — together with extensions for industrial tools such as Spring Cloud Gateway and OpenAPI Generator, and publications at venues including ICSOC and in journals such as SoftwareX.',
     'As a Postdoctoral Researcher at SCORE Lab, I studied how large language models can support software engineering and software testing, through systematic experimentation and evaluation and in collaboration with PhD researchers on peer-reviewed work. I now also work as an AI Engineer and Research Collaborator with BCN-AIM at the University of Barcelona, building a Retrieval-Augmented Generation system for knowledge-intensive technical guidelines — from document processing and embeddings to vector retrieval and systematic evaluation of retrieval strategies.',
     'Before moving to Spain, I spent more than a decade teaching at university level in Iraq: as a Teaching Assistant and later Lecturer at the University of Duhok, and as a Lecturer at the University of Zakho. I taught object-oriented programming, algorithms and advanced programming, supervised undergraduate theses, and published on algorithm performance, Java iteration methods and microservices.',
     'Today my interest is in turning AI research into dependable software: well-evaluated LLM and RAG applications, AI-assisted software testing, agents that use tools responsibly, and APIs that are specified precisely enough for machines to reason about them.',
@@ -68,13 +68,13 @@ export const socialLinks: SocialLink[] = [
 /**
  * Highlights strip on the home page. Values are plain text.
  * Tokens: {publications} is replaced with the number of entries in publications.ts,
- * {projects} with the number of entries in projects.ts.
+ * {projects} with the number of entries in projects.ts, {posts} with the number of blog posts.
  */
 export const highlights: Highlight[] = [
-  { value: 'PhD', label: 'Software Engineering, University of Seville' },
+  { value: 'PhD', label: 'Computer Science, University of Seville' },
   { value: '{publications}', label: 'Publications & preprints' },
-  { value: '{projects}', label: 'Research tools & AI applications' },
-  { value: 'Since 2008', label: 'In university teaching & research' },
+  { value: '{projects}', label: 'Open-source tools & AI applications' },
+  { value: '{posts}', label: 'Technical articles published' },
 ];
 
 /** Research and professional interests (home page cards). Icons: see src/lib/icons.ts */
