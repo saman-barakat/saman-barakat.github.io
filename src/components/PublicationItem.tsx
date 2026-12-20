@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageProvider';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -16,9 +17,10 @@ const typeStyle: Record<string, string> = {
 };
 
 export function TypeBadge({ type }: { type: string }) {
+  const { t } = useLanguage();
   return (
     <span className={cn('inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wide ring-1 ring-inset', typeStyle[type] ?? 'bg-surface-2 text-muted ring-border')}>
-      {type}
+      {t(type)}
     </span>
   );
 }
@@ -37,6 +39,7 @@ function Authors({ authors }: { authors: string[] }) {
 }
 
 export default function PublicationItem({ pub, compact = false, showYear = true }: { pub: Publication; compact?: boolean; showYear?: boolean }) {
+  const { t } = useLanguage();
   const [panel, setPanel] = useState<'abstract' | 'bibtex' | null>(null);
   const [copied, setCopied] = useState(false);
   const bib = toBibTeX(pub);
@@ -66,12 +69,15 @@ export default function PublicationItem({ pub, compact = false, showYear = true 
           <h3 className="text-[17px] font-semibold leading-snug">
             {link ? (
               <a href={link} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
-                {pub.title}
+                {t(pub.title)}
               </a>
             ) : (
-              pub.title
+              t(pub.title)
             )}
           </h3>
+          {t(pub.title) !== pub.title && (
+            <p className="mt-1 text-xs text-subtle">{t("Original title")}: <span lang="en">{pub.title}</span></p>
+          )}
           <div className="mt-2">
             <Authors authors={pub.authors} />
           </div>
@@ -84,7 +90,7 @@ export default function PublicationItem({ pub, compact = false, showYear = true 
           <div className="-ml-2 mt-3 flex flex-wrap items-center gap-0.5">
             {link && (
               <a href={link} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                <ExternalLink size={13} aria-hidden /> {pub.doi ? 'DOI / Publisher' : 'Paper'}
+                <ExternalLink size={13} aria-hidden /> {pub.doi ? t("DOI / Publisher") : t("Paper")}
               </a>
             )}
             {pub.pdf && (
@@ -94,17 +100,17 @@ export default function PublicationItem({ pub, compact = false, showYear = true 
             )}
             {pub.scholar && (
               <a href={pub.scholar} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                <GraduationCap size={13} aria-hidden /> Scholar
+                <GraduationCap size={13} aria-hidden /> {t("Scholar")}
               </a>
             )}
             {pub.project && (
               <Link to={`/projects/${pub.project}`} className={linkCls}>
-                <FolderGit2 size={13} aria-hidden /> Project
+                <FolderGit2 size={13} aria-hidden /> {t("Project")}
               </Link>
             )}
             {pub.abstract && !compact && (
               <button type="button" className={linkCls} aria-expanded={panel === 'abstract'} onClick={() => setPanel(panel === 'abstract' ? null : 'abstract')}>
-                <ChevronDown size={13} className={cn('transition-transform', panel === 'abstract' && 'rotate-180')} aria-hidden /> Summary
+                <ChevronDown size={13} className={cn('transition-transform', panel === 'abstract' && 'rotate-180')} aria-hidden /> {t("Summary")}
               </button>
             )}
             {!compact && (
@@ -114,7 +120,7 @@ export default function PublicationItem({ pub, compact = false, showYear = true 
             )}
             <button type="button" className={linkCls} onClick={copy} aria-live="polite">
               {copied ? <Check size={13} className="text-emerald-500" aria-hidden /> : <Copy size={13} aria-hidden />}
-              {copied ? 'Copied' : 'Copy citation'}
+              {copied ? t("Copied") : t("Copy citation")}
             </button>
           </div>
 
@@ -122,7 +128,7 @@ export default function PublicationItem({ pub, compact = false, showYear = true 
             {panel && (
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden">
                 {panel === 'abstract' ? (
-                  <p className="mt-3 rounded-xl bg-surface-2/70 p-4 text-sm leading-relaxed text-muted">{pub.abstract}</p>
+                  <p className="mt-3 rounded-xl bg-surface-2/70 p-4 text-sm leading-relaxed text-muted">{t(pub.abstract ?? "")}</p>
                 ) : (
                   <pre className="mt-3 overflow-x-auto rounded-xl bg-[#0c1628] p-4 font-mono text-[12px] leading-relaxed text-slate-200">{bib}</pre>
                 )}

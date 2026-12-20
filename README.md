@@ -91,3 +91,21 @@ The line above your name (green dot) is `currently` in `src/data/profile.ts`. Se
 ### Contact form
 
 By default the form opens the visitor's email app. To receive messages directly, create a free form at [formspree.io](https://formspree.io) and paste its endpoint into `contactFormEndpoint` in `src/data/profile.ts`.
+
+### English and Spanish
+
+The EN / ES switcher in the header changes the language without navigating away
+from the current page. English is the default; the last selection is remembered
+in the browser. Shared URLs, project slugs, filter parameters and BibTeX metadata
+are language-independent.
+
+The Spanish dictionary lives in `src/i18n/translations.ts`. For new or updated
+content, add an English source string and its Spanish translation there. Components
+use `useLanguage().t(text)` to read the selected translation, falling back to
+English when one is missing. Dates are formatted using the selected locale.
+Publication titles retain the original English title below the Spanish translation,
+and citations always use the original bibliographic data. External articles and
+the CV PDF remain in their original language.
+
+Run `node scripts/check-i18n.mjs` with Node.js 22.18+ to check that the main
+portfolio content has Spanish translations.

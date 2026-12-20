@@ -6,13 +6,16 @@ import '@fontsource-variable/sora';
 import '@fontsource-variable/jetbrains-mono';
 import './index.css';
 import App from './App';
+import { LanguageProvider } from './i18n/LanguageProvider';
 import { ThemeProvider } from './hooks/useTheme';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ThemeProvider>
-        <App />
+        <LanguageProvider>
+          <App />
+        </LanguageProvider>
       </ThemeProvider>
     </BrowserRouter>
   </StrictMode>,

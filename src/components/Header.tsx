@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageProvider';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -12,14 +13,15 @@ function isActive(pathname: string, to: string) {
 }
 
 export function ThemeToggle() {
+  const { t } = useLanguage();
   const { theme, toggle } = useTheme();
   const dark = theme === 'dark';
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-      title={dark ? 'Light mode' : 'Dark mode'}
+      aria-label={dark ? t("Switch to light theme") : t("Switch to dark theme")}
+      title={dark ? t("Light mode") : t("Dark mode")}
       className="relative grid size-10 place-items-center overflow-hidden rounded-xl border border-border bg-surface text-muted transition-colors hover:text-fg"
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -37,22 +39,45 @@ export function ThemeToggle() {
   );
 }
 
-export function Logo() {
+function LanguageToggle() {
+  const { language, setLanguage, t } = useLanguage();
   return (
-    <Link to="/" className="group flex items-center gap-2.5" aria-label={`${profile.name} — home`}>
+    <div role="group" aria-label={t('Language')} className="flex h-10 shrink-0 items-center rounded-xl border border-border bg-surface p-0.5">
+      {(['en', 'es'] as const).map((option) => (
+        <button
+          key={option}
+          type="button"
+          lang={option}
+          aria-label={option === 'en' ? 'English' : 'Español'}
+          aria-pressed={language === option}
+          onClick={() => setLanguage(option)}
+          className={cn('h-9 min-w-9 rounded-lg px-1.5 text-xs font-semibold transition-colors', language === option ? 'bg-fg text-bg' : 'text-muted hover:text-fg')}
+        >
+          {option.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Logo() {
+  const { t } = useLanguage();
+  return (
+    <Link to="/" className="group flex items-center gap-2.5" aria-label={`${profile.name} — ${t("home")}`}>
       <span className="relative grid size-9 place-items-center rounded-xl bg-navy font-display text-sm font-bold text-white shadow-sm ring-1 ring-white/10">
         SB
         <span className="absolute right-1 top-1 size-1.5 rounded-full bg-[#22d3ee]" />
       </span>
       <span className="hidden flex-col leading-tight sm:flex">
         <span className="font-display text-[15px] font-semibold">{profile.name}</span>
-        <span className="font-mono text-[10.5px] text-subtle">Research · AI Engineering</span>
+        <span className="font-mono text-[10.5px] text-subtle">{t("Research · AI Engineering")}</span>
       </span>
     </Link>
   );
 }
 
 export default function Header() {
+  const { t } = useLanguage();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -85,7 +110,7 @@ export default function Header() {
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Logo />
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label={t("Main")} className="hidden xl:block">
           <ul className="flex items-center gap-0.5">
             {navItems.map(({ label, to, icon: Icon }) => {
               const active = isActive(pathname, to);
@@ -107,7 +132,7 @@ export default function Header() {
                       />
                     )}
                     <Icon size={15} className={cn('hidden lg:block', active ? 'text-accent' : 'opacity-70')} aria-hidden />
-                    {label}
+                    {t(label)}
                   </NavLink>
                 </li>
               );
@@ -116,11 +141,12 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-xl border border-border bg-surface text-fg md:hidden"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="grid size-10 place-items-center rounded-xl border border-border bg-surface text-fg xl:hidden"
+            aria-label={open ? t("Close menu") : t("Open menu")}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
@@ -134,12 +160,12 @@ export default function Header() {
         {open && (
           <motion.nav
             id="mobile-menu"
-            aria-label="Mobile"
+            aria-label={t("Mobile")}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden md:hidden"
+            className="overflow-hidden xl:hidden"
           >
             <ul className="container-page grid gap-1 pb-4 pt-1">
               {navItems.map(({ label, to, icon: Icon }) => {
@@ -155,7 +181,7 @@ export default function Header() {
                       )}
                     >
                       <Icon size={18} className={active ? 'text-accent' : ''} aria-hidden />
-                      {label}
+                      {t(label)}
                     </NavLink>
                   </li>
                 );

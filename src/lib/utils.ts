@@ -8,17 +8,17 @@ export function readingTime(markdown: string): number {
   return Math.max(1, Math.round(words / 220));
 }
 
-export function formatDate(iso: string): string {
+export function formatDate(iso: string, locale = 'en-GB'): string {
   const d = new Date(iso + 'T12:00:00');
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 /** Format MM/YYYY as "Apr 2026". */
-export function formatMonth(mmYYYY: string): string {
+export function formatMonth(mmYYYY: string, locale = 'en-GB'): string {
   const [m, y] = mmYYYY.split('/');
   if (!y) return mmYYYY;
   const d = new Date(Number(y), Number(m) - 1, 1);
-  return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  return d.toLocaleDateString(locale, { month: 'short', year: 'numeric' });
 }
 
 export function normalize(s: string): string {

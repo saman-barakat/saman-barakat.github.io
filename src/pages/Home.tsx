@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageProvider';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpen, Download, FolderGit2, Mail, MapPin } from 'lucide-react';
@@ -21,6 +22,7 @@ function fillTokens(v: string) {
 }
 
 function Hero() {
+  const { t } = useLanguage();
   const item = (i: number) => ({
     initial: { opacity: 0, y: 16 },
     animate: { opacity: 1, y: 0 },
@@ -38,7 +40,7 @@ function Hero() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
               </span>
-              <span>{profile.currently}</span>
+              <span>{t(profile.currently)}</span>
               <ArrowRight size={13} className="shrink-0" aria-hidden />
             </Link>
             </motion.div>
@@ -48,32 +50,32 @@ function Hero() {
           </motion.h1>
           <motion.p {...item(2)} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm text-accent sm:text-[15px]">
             {profile.roles.map((r, i) => (
-              <span key={r} className="flex items-center gap-3 whitespace-nowrap">
-                {r}
+              <span key={r} className="flex items-center gap-3">
+                {t(r)}
                 {i < profile.roles.length - 1 && <span className="text-subtle">/</span>}
               </span>
             ))}
           </motion.p>
           <motion.p {...item(3)} className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            {profile.intro}
+            {t(profile.intro)}
           </motion.p>
           <motion.div {...item(4)} className="mt-9 flex flex-wrap gap-3">
             <Link to="/projects" className="btn-primary">
-              <FolderGit2 size={16} aria-hidden /> View Projects
+              <FolderGit2 size={16} aria-hidden /> {t("View Projects")}
             </Link>
             <Link to="/publications" className="btn-ghost">
-              <BookOpen size={16} aria-hidden /> Publications
+              <BookOpen size={16} aria-hidden /> {t("Publications")}
             </Link>
             <a href={profile.cvUrl} download className="btn-ghost">
-              <Download size={16} aria-hidden /> Download CV
+              <Download size={16} aria-hidden /> {t("Download CV")}
             </a>
             <Link to="/contact" className="btn-ghost">
-              <Mail size={16} aria-hidden /> Contact Me
+              <Mail size={16} aria-hidden /> {t("Contact Me")}
             </Link>
           </motion.div>
           <motion.div {...item(5)} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted">
             <span className="inline-flex items-center gap-1.5">
-              <MapPin size={15} aria-hidden /> {profile.location}
+              <MapPin size={15} aria-hidden /> {t(profile.location)}
             </span>
             <span className="hidden h-4 w-px bg-border sm:block" />
             <span className="flex items-center gap-1">
@@ -107,7 +109,7 @@ function Hero() {
                 <source srcSet={profile.portrait} type="image/webp" />
                 <img
                   src={profile.portraitFallback}
-                  alt={`Portrait of ${profile.name}`}
+                  alt={`${t("Portrait of")} ${profile.name}`}
                   width={640}
                   height={640}
                   fetchPriority="high"
@@ -120,8 +122,8 @@ function Hero() {
                 <BookOpen size={16} aria-hidden />
               </span>
               <span className="text-xs leading-tight">
-                <span className="block font-semibold text-fg">PhD, Computer Science</span>
-                <span className="text-subtle">University of Seville</span>
+                <span className="block font-semibold text-fg">{t("PhD, Computer Science")}</span>
+                <span className="text-subtle">{t("University of Seville")}</span>
               </span>
             </div>
             <div className="card absolute -right-2 top-[12%] hidden items-center gap-2 px-3 py-2 font-mono text-[11px] text-muted shadow-lg sm:flex">
@@ -135,6 +137,7 @@ function Hero() {
 }
 
 export default function Home() {
+  const { t } = useLanguage();
   useSeo({ path: '/' });
   const featured = projects.filter((p) => p.featured).slice(0, 4);
   const recentPubs = [...publications].sort((a, b) => b.year - a.year).slice(0, 3);
@@ -144,12 +147,12 @@ export default function Home() {
       <Hero />
 
       {/* Highlights */}
-      <section aria-label="Highlights" className="border-y border-border bg-surface/60">
+      <section aria-label={t("Highlights")} className="border-y border-border bg-surface/60">
         <div className="container-page grid grid-cols-2 divide-border lg:grid-cols-4 lg:divide-x">
           {highlights.map((h, i) => (
             <Reveal key={h.label} delay={i * 0.06} className="px-2 py-8 sm:px-6">
-              <p className="font-display text-3xl font-semibold text-fg sm:text-4xl">{fillTokens(h.value)}</p>
-              <p className="mt-1.5 text-sm text-muted">{h.label}</p>
+              <p className="font-display text-3xl font-semibold text-fg sm:text-4xl">{fillTokens(t(h.value))}</p>
+              <p className="mt-1.5 text-sm text-muted">{t(h.label)}</p>
             </Reveal>
           ))}
         </div>
@@ -158,9 +161,9 @@ export default function Home() {
       {/* Interests */}
       <section className="container-page py-24">
         <SectionHeading
-          eyebrow="Research & interests"
-          title="Where software engineering meets AI"
-          description="The questions I work on — from grounding language models in real documents to making APIs precise enough for machines to reason about."
+          eyebrow={t("Research & interests")}
+          title={t("Where software engineering meets AI")}
+          description={t("The questions I work on — from grounding language models in real documents to making APIs precise enough for machines to reason about.")}
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {interests.map((it, i) => {
@@ -171,8 +174,8 @@ export default function Home() {
                   <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white dark:group-hover:text-[#06101f]">
                     <Icon size={19} aria-hidden />
                   </span>
-                  <h3 className="mt-4 text-[15px] font-semibold">{it.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{it.description}</p>
+                  <h3 className="mt-4 text-[15px] font-semibold">{t(it.title)}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(it.description)}</p>
                 </div>
               </Reveal>
             );
@@ -184,12 +187,12 @@ export default function Home() {
       <section className="border-t border-border bg-surface/40 py-24">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Selected work"
-            title="Featured projects"
-            description="Research tools and AI applications I have designed and built."
+            eyebrow={t("Selected work")}
+            title={t("Featured projects")}
+            description={t("Research tools and AI applications I have designed and built.")}
             action={
               <Link to="/projects" className="btn-ghost shrink-0">
-                View All Projects <ArrowRight size={16} aria-hidden />
+                {t("View All Projects")} <ArrowRight size={16} aria-hidden />
               </Link>
             }
           />
@@ -204,11 +207,11 @@ export default function Home() {
       {/* Recent publications */}
       <section className="container-page py-24">
         <SectionHeading
-          eyebrow="Research"
-          title="Recent publications"
+          eyebrow={t("Research")}
+          title={t("Recent publications")}
           action={
             <Link to="/publications" className="btn-ghost shrink-0">
-              All Publications <ArrowRight size={16} aria-hidden />
+              {t("All Publications")} <ArrowRight size={16} aria-hidden />
             </Link>
           }
         />
@@ -226,11 +229,11 @@ export default function Home() {
         <section className="border-t border-border bg-surface/40 py-24">
           <div className="container-page">
             <SectionHeading
-              eyebrow="Writing"
-              title="Latest articles"
+              eyebrow={t("Writing")}
+              title={t("Latest articles")}
               action={
                 <Link to="/blog" className="btn-ghost shrink-0">
-                  All Articles <ArrowRight size={16} aria-hidden />
+                  {t("All Articles")} <ArrowRight size={16} aria-hidden />
                 </Link>
               }
             />
@@ -252,16 +255,16 @@ export default function Home() {
             <div className="bg-grid absolute inset-0 opacity-60 [--grid:rgba(255,255,255,0.05)]" aria-hidden />
             <div className="absolute -top-24 left-1/2 size-80 -translate-x-1/2 rounded-full bg-[#22d3ee]/20 blur-3xl" aria-hidden />
             <div className="relative">
-              <h2 className="text-3xl font-semibold sm:text-4xl">Let's build something reliable and intelligent</h2>
+              <h2 className="text-3xl font-semibold sm:text-4xl">{t("Let's build something reliable and intelligent")}</h2>
               <p className="mx-auto mt-4 max-w-xl text-slate-300">
-                Open to research collaborations, AI engineering roles and projects at the intersection of LLMs and software engineering.
+                {t("Open to research collaborations, AI engineering roles and projects at the intersection of LLMs and software engineering.")}
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link to="/contact" className="btn bg-white text-navy hover:-translate-y-0.5">
-                  <Mail size={16} aria-hidden /> Get in touch
+                  <Mail size={16} aria-hidden /> {t("Get in touch")}
                 </Link>
                 <a href={profile.cvUrl} download className="btn border border-white/20 text-white hover:-translate-y-0.5 hover:bg-white/10">
-                  <Download size={16} aria-hidden /> Download CV
+                  <Download size={16} aria-hidden /> {t("Download CV")}
                 </a>
               </div>
             </div>

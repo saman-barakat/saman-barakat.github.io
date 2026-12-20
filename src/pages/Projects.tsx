@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageProvider';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -9,6 +10,7 @@ import SearchInput from '../components/SearchInput';
 import { EmptyState, FilterButton, PageHeader } from '../components/ui';
 
 export default function Projects() {
+  const { t } = useLanguage();
   useSeo({
     title: 'Projects',
     path: '/projects',
@@ -29,43 +31,43 @@ export default function Projects() {
     const q = normalize(query.trim());
     return projects.filter((p) => {
       const inCat = category === 'All' || p.categories.includes(category as never);
-      const inQuery = !q || normalize([p.title, p.summary, ...p.tech, ...p.categories].join(' ')).includes(q);
+      const inQuery = !q || normalize([p.title, p.summary, ...p.tech, ...p.categories, t(p.summary), ...p.tech.map(t), ...p.categories.map(t)].join(' ')).includes(q);
       return inCat && inQuery;
     });
-  }, [category, query]);
+  }, [category, query, t]);
 
   const counts = (c: string) => projects.filter((p) => p.categories.includes(c as never)).length;
 
   return (
     <>
       <PageHeader
-        eyebrow="Projects"
-        title="Research software & AI applications"
-        description="Tools for dependency-aware Web APIs, retrieval-augmented generation systems and other projects — from research prototypes to applications you can try."
+        eyebrow={t("Projects")}
+        title={t("Research software & AI applications")}
+        description={t("Tools for dependency-aware Web APIs, retrieval-augmented generation systems and other projects — from research prototypes to applications you can try.")}
       />
       <section className="container-page py-12">
         <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("Filter by category")}>
             <FilterButton active={category === 'All'} onClick={() => setCategory('All')} count={projects.length}>
-              All
+              {t("All")}
             </FilterButton>
             {projectCategories
               .filter((c) => counts(c) > 0)
               .map((c) => (
                 <FilterButton key={c} active={category === c} onClick={() => setCategory(c)} count={counts(c)}>
-                  {c}
+                  {t(c)}
                 </FilterButton>
               ))}
           </div>
-          <SearchInput value={query} onChange={setQuery} placeholder="Search projects or tech…" label="Search projects" />
+          <SearchInput value={query} onChange={setQuery} placeholder={t("Search projects or tech…")} label={t("Search projects")} />
         </div>
 
         <p className="sr-only" aria-live="polite">
-          {filtered.length} projects shown
+          {filtered.length} {t("projects shown")}
         </p>
 
         {filtered.length === 0 ? (
-          <EmptyState>No projects match your filters.</EmptyState>
+          <EmptyState>{t("No projects match your filters.")}</EmptyState>
         ) : (
           <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout">

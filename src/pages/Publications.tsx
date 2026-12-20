@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageProvider';
 import { useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
 import { publications } from '../data/publications';
@@ -11,6 +12,7 @@ import { SocialIcon } from '../components/BrandIcons';
 import { EmptyState, FilterButton, PageHeader, Reveal } from '../components/ui';
 
 export default function Publications() {
+  const { t } = useLanguage();
   useSeo({
     title: 'Publications',
     path: '/publications',
@@ -28,9 +30,9 @@ export default function Publications() {
     const q = normalize(query.trim());
     return publications
       .filter((p) => (year === 'All' || String(p.year) === year) && (type === 'All' || p.type === type))
-      .filter((p) => !q || normalize([p.title, p.venue, ...p.authors].join(' ')).includes(q))
+      .filter((p) => !q || normalize([p.title, t(p.title), p.venue, ...p.authors].join(' ')).includes(q))
       .sort((a, b) => b.year - a.year);
-  }, [query, year, type]);
+  }, [query, year, type, t]);
 
   const grouped = useMemo(() => {
     const map = new Map<number, typeof filtered>();
@@ -40,23 +42,23 @@ export default function Publications() {
 
   const exportBib = () => downloadText('saman-barakat-publications.bib', filtered.map(toBibTeX).join('\n\n') + '\n', 'application/x-bibtex');
 
-  const stats = types.map((t) => ({ t, n: publications.filter((p) => p.type === t).length }));
+  const stats = types.map((typeOption) => ({ t: typeOption, n: publications.filter((p) => p.type === typeOption).length }));
 
   return (
     <>
       <PageHeader
-        eyebrow="Publications"
-        title="Research publications"
-        description="Peer-reviewed articles and papers on Web API engineering, LLMs for software engineering, and related topics."
+        eyebrow={t("Publications")}
+        title={t("Research publications")}
+        description={t("Peer-reviewed articles and papers on Web API engineering, LLMs for software engineering, and related topics.")}
       >
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <div className="flex flex-wrap gap-x-6 gap-y-2 rounded-2xl border border-border bg-surface/80 px-5 py-3 backdrop-blur">
             <span className="text-sm">
-              <strong className="font-display text-lg">{publications.length}</strong> <span className="text-muted">total</span>
+              <strong className="font-display text-lg">{publications.length}</strong> <span className="text-muted">{t("total")}</span>
             </span>
             {stats.map((s) => (
               <span key={s.t} className="text-sm">
-                <strong className="font-display text-lg">{s.n}</strong> <span className="text-muted">{s.t.toLowerCase()}</span>
+                <strong className="font-display text-lg">{s.n}</strong> <span className="text-muted">{t(s.t).toLowerCase()}</span>
               </span>
             ))}
           </div>
@@ -71,13 +73,13 @@ export default function Publications() {
       <section className="container-page py-12">
         <div className="card mb-10 flex flex-col gap-4 p-4 sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <SearchInput value={query} onChange={setQuery} placeholder="Search by title, author or venue…" label="Search publications" />
+            <SearchInput value={query} onChange={setQuery} placeholder={t("Search by title, author or venue…")} label={t("Search publications")} />
             <div className="flex flex-wrap items-center gap-2">
               <label className="sr-only" htmlFor="year-filter">
-                Filter by year
+                {t("Filter by year")}
               </label>
               <select id="year-filter" value={year} onChange={(e) => setYear(e.target.value)} className="field w-auto min-w-32 cursor-pointer pr-8">
-                <option value="All">All years</option>
+                <option value="All">{t("All years")}</option>
                 {years.map((y) => (
                   <option key={y} value={y}>
                     {y}
@@ -85,28 +87,28 @@ export default function Publications() {
                 ))}
               </select>
               <button type="button" onClick={exportBib} className="btn-ghost" disabled={filtered.length === 0}>
-                <Download size={16} aria-hidden /> Export BibTeX
+                <Download size={16} aria-hidden /> {t("Export BibTeX")}
               </button>
             </div>
           </div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by type">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("Filter by type")}>
             <FilterButton active={type === 'All'} onClick={() => setType('All')}>
-              All types
+              {t("All types")}
             </FilterButton>
-            {types.map((t) => (
-              <FilterButton key={t} active={type === t} onClick={() => setType(t)} count={publications.filter((p) => p.type === t).length}>
-                {t}
+            {types.map((typeOption) => (
+              <FilterButton key={typeOption} active={type === typeOption} onClick={() => setType(typeOption)} count={publications.filter((p) => p.type === typeOption).length}>
+                {t(typeOption)}
               </FilterButton>
             ))}
           </div>
         </div>
 
         <p className="sr-only" aria-live="polite">
-          {filtered.length} publications shown
+          {filtered.length} {t("publications shown")}
         </p>
 
         {grouped.length === 0 ? (
-          <EmptyState>No publications match your search.</EmptyState>
+          <EmptyState>{t("No publications match your search.")}</EmptyState>
         ) : (
           <div className="space-y-12">
             {grouped.map(([y, items]) => (
@@ -117,7 +119,7 @@ export default function Publications() {
                   </h2>
                   <span className="h-px flex-1 bg-border" />
                   <span className="font-mono text-xs text-subtle">
-                    {items.length} {items.length === 1 ? 'paper' : 'papers'}
+                    {items.length} {items.length === 1 ? t("paper") : t("papers")}
                   </span>
                 </div>
                 <div className="grid gap-4">

@@ -1,3 +1,4 @@
+import { useLanguage } from './i18n/LanguageProvider';
 import { lazy, Suspense } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
@@ -15,11 +16,12 @@ import NotFound from './pages/NotFound';
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 
 export default function App() {
+  const { t } = useLanguage();
   const location = useLocation();
   return (
     <MotionConfig reducedMotion="user">
       <Layout>
-        <Suspense fallback={<div className="container-page py-32 text-center text-muted">Loading…</div>}>
+        <Suspense fallback={<div className="container-page py-32 text-center text-muted">{t("Loading…")}</div>}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />

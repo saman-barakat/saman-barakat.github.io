@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageProvider';
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -5,6 +6,7 @@ import Header from './Header';
 import Footer from './Footer';
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
   const { pathname, hash } = useLocation();
 
   // Scroll to top on page change (or to the #anchor if one is given).
@@ -22,7 +24,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:shadow-lg">
-        Skip to content
+        {t("Skip to content")}
       </a>
       <Header />
       <motion.main
