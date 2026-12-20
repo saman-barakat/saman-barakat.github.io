@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustration of an API gateway validating requests"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1b33"/><stop offset="1" stop-color="#0a1222"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#16243d" stroke-width="1"/></pattern></defs><rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#grid)"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="13">
+<g><rect x="60" y="110" width="150" height="44" rx="10" fill="#0f2240" stroke="#1e3a5f"/><text x="80" y="137" fill="#cbd5e1">GET ?a=1&amp;b=2</text>
+<rect x="60" y="203" width="150" height="44" rx="10" fill="#0f2240" stroke="#1e3a5f"/><text x="80" y="230" fill="#cbd5e1">GET ?a=1</text>
+<rect x="60" y="296" width="150" height="44" rx="10" fill="#0f2240" stroke="#1e3a5f"/><text x="80" y="323" fill="#cbd5e1">GET ?c=5</text></g>
+<g fill="none" stroke-width="2"><path d="M210 132 C260 132 270 225 310 225" stroke="#38bdf8"/><path d="M210 225 H310" stroke="#38bdf8"/><path d="M210 318 C260 318 270 225 310 225" stroke="#38bdf8"/></g>
+<rect x="310" y="130" width="180" height="190" rx="16" fill="#0e3a52" stroke="#22d3ee" stroke-width="2"/>
+<text x="400" y="190" text-anchor="middle" fill="#a5f3fc" font-size="16">API Gateway</text>
+<text x="400" y="220" text-anchor="middle" fill="#67e8f9">IDL filter</text>
+<g fill="#22d3ee"><rect x="350" y="245" width="80" height="6" rx="3" opacity=".5"/><rect x="350" y="262" width="60" height="6" rx="3" opacity=".5"/></g>
+<path d="M490 200 H600" stroke="#22d3ee" stroke-width="2.5"/><path d="M490 260 C540 260 540 340 590 340" stroke="#f87171" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+<rect x="600" y="160" width="140" height="80" rx="12" fill="#0f2240" stroke="#1e3a5f"/><text x="670" y="195" text-anchor="middle" fill="#cbd5e1">service</text><text x="670" y="220" text-anchor="middle" fill="#22d3ee">200 OK</text>
+<rect x="595" y="320" width="150" height="44" rx="10" fill="#2a1520" stroke="#7f1d1d"/><text x="670" y="347" text-anchor="middle" fill="#fca5a5">400 dependency</text>
+</g></svg>
