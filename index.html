@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saman Barakat — AI Engineer &amp; Researcher</title>
+    <meta name="description" content="Saman Barakat is an AI Engineer and researcher building LLM and Retrieval-Augmented Generation systems, with a PhD in Computer Science and a background in software and API engineering." />
+    <meta name="author" content="Saman Barakat" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href="https://saman-barakat.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / LinkedIn / social previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Saman Barakat" />
+    <meta property="og:title" content="Saman Barakat — AI Engineer & Researcher" />
+    <meta property="og:description" content="AI Engineer building LLM and RAG systems, with a research background in software and API engineering." />
+    <meta property="og:url" content="https://saman-barakat.github.io/" />
+    <meta property="og:image" content="https://saman-barakat.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@SamanAlias" />
+    <meta name="twitter:image" content="https://saman-barakat.github.io/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Saman Barakat",
+        "url": "https://saman-barakat.github.io/",
+        "jobTitle": "AI Engineer and Researcher",
+        "image": "https://saman-barakat.github.io/images/profile/portrait.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Seville", "addressCountry": "ES" },
+        "alumniOf": ["University of Seville", "Newcastle University", "University of Duhok"],
+        "sameAs": [
+          "https://github.com/saman-barakat",
+          "https://www.linkedin.com/in/saman-barakat",
+          "https://scholar.google.com/citations?user=TQg9qNEAAAAJ"
+        ]
+      }
+    </script>
+
+    <!-- Apply the saved / system theme before first paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;font-family:sans-serif">Saman Barakat — AI Engineer &amp; Researcher. Please enable JavaScript to view this website. Email: saman.barakat@gmail.com</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
