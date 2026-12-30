@@ -5,7 +5,6 @@ import { publications } from '../data/publications';
 import { socialLinks } from '../data/profile';
 import { downloadText, toBibTeX } from '../lib/bibtex';
 import { normalize } from '../lib/utils';
-import { useSeo } from '../hooks/useSeo';
 import PublicationItem from '../components/PublicationItem';
 import SearchInput from '../components/SearchInput';
 import { SocialIcon } from '../components/BrandIcons';
@@ -13,11 +12,6 @@ import { EmptyState, FilterButton, PageHeader, Reveal } from '../components/ui';
 
 export default function Publications() {
   const { t } = useLanguage();
-  useSeo({
-    title: 'Publications',
-    path: '/publications',
-    description: 'Journal articles, conference papers, workshop papers, tool demos and preprints by Saman Barakat.',
-  });
   const [query, setQuery] = useState('');
   const [year, setYear] = useState<string>('All');
   const [type, setType] = useState<string>('All');

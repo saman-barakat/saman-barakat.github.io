@@ -14,13 +14,16 @@ function initialTheme(): Theme {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const [theme, setTheme] = useState<Theme>('light');
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setTheme(initialTheme()); setReady(true); }, []);
 
   useEffect(() => {
+    if (!ready) return;
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
     root.style.colorScheme = theme;
-  }, [theme]);
+  }, [theme, ready]);
 
   // Follow the system setting until the visitor makes an explicit choice.
   useEffect(() => {

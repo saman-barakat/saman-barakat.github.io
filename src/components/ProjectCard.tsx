@@ -31,7 +31,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 14 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.3 }}

@@ -1,11 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
-
-/** Decorative background for the hero: grid, two slow-drifting glows and a faint node network. */
+/** Decorative background for the hero: grid, two glows and a faint node network. */
 export default function HeroBackground() {
-  const reduce = useReducedMotion();
-  const drift = (x: number, y: number, d: number) =>
-    reduce ? {} : { animate: { x: [0, x, 0], y: [0, y, 0] }, transition: { duration: d, repeat: Infinity, ease: 'easeInOut' as const } };
-
   const nodes = [
     [8, 22], [18, 64], [30, 38], [44, 80], [57, 18], [70, 56], [83, 30], [92, 74], [64, 88], [38, 12],
   ];
@@ -16,13 +10,11 @@ export default function HeroBackground() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-      <motion.div
-        {...drift(40, 30, 18)}
+      <div
         className="absolute -left-24 top-10 size-[26rem] rounded-full opacity-30 blur-3xl dark:opacity-20"
         style={{ background: 'radial-gradient(circle, var(--accent), transparent 65%)' }}
       />
-      <motion.div
-        {...drift(-30, 40, 22)}
+      <div
         className="absolute -right-20 bottom-0 size-[30rem] rounded-full opacity-30 blur-3xl dark:opacity-20"
         style={{ background: 'radial-gradient(circle, var(--accent-2), transparent 65%)' }}
       />
@@ -32,11 +24,10 @@ export default function HeroBackground() {
         ))}
       </svg>
       {nodes.map(([x, y], i) => (
-        <motion.span
+        <span
           key={i}
           className="absolute size-1.5 rounded-full bg-accent-2/60"
           style={{ left: `${x}%`, top: `${y}%` }}
-          {...(reduce ? {} : { animate: { opacity: [0.25, 0.9, 0.25] }, transition: { duration: 4 + (i % 4), repeat: Infinity, delay: i * 0.4 } })}
         />
       ))}
     </div>

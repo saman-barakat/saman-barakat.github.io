@@ -15,7 +15,7 @@ export const profile = {
   shortTitle: 'AI Engineer & Researcher',
   location: 'Seville, Spain',
   email: 'saman.barakat@gmail.com',
-  siteUrl: 'https://saman-barakat.github.io/',
+  siteUrl: 'https://samanbarakat.com/',
 
   /** Replace the file in /public/images/profile/ to change the portrait. */
   portrait: '/images/profile/portrait.webp',

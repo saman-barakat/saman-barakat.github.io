@@ -7,9 +7,11 @@ import { navItems } from '../data/navigation';
 import { profile } from '../data/profile';
 import { useTheme } from '../hooks/useTheme';
 import { cn } from '../lib/utils';
+import { localizedPath, supportsSpanish } from '../lib/seo';
 
 function isActive(pathname: string, to: string) {
-  return to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(to + '/');
+  const path = pathname.replace(/\/+$/, '') || '/';
+  return to === '/' ? path === '/' : path === to || path.startsWith(to + '/');
 }
 
 export function ThemeToggle() {
@@ -40,21 +42,22 @@ export function ThemeToggle() {
 }
 
 function LanguageToggle() {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
+  const { pathname, search, hash } = useLocation();
   return (
     <div role="group" aria-label={t('Language')} className="flex h-10 shrink-0 items-center rounded-xl border border-border bg-surface p-0.5">
       {(['en', 'es'] as const).map((option) => (
-        <button
+        <a
           key={option}
-          type="button"
+          href={localizedPath(option === 'es' && !supportsSpanish(pathname) ? '/blog' : pathname, option) + search + hash}
+          hrefLang={option}
           lang={option}
           aria-label={option === 'en' ? 'English' : 'Español'}
-          aria-pressed={language === option}
-          onClick={() => setLanguage(option)}
-          className={cn('h-9 min-w-9 rounded-lg px-1.5 text-xs font-semibold transition-colors', language === option ? 'bg-fg text-bg' : 'text-muted hover:text-fg')}
+          aria-current={language === option ? 'page' : undefined}
+          className={cn('grid h-9 min-w-9 place-items-center rounded-lg px-1.5 text-xs font-semibold transition-colors', language === option ? 'bg-fg text-bg' : 'text-muted hover:text-fg')}
         >
           {option.toUpperCase()}
-        </button>
+        </a>
       ))}
     </div>
   );

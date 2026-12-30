@@ -15,19 +15,20 @@ for (const [path, content] of Object.entries(files)) {
 
 export interface BlogPost extends BlogPostMeta {
   content: string;
+  hasContent: boolean;
   /** 0 for external posts (reading time unknown) */
   readingMinutes: number;
 }
 
 export const posts: BlogPost[] = blogPosts
-  .filter((p) => !p.draft)
+  .filter((p) => !p.draft && (p.externalUrl || Boolean(bySlug[p.slug]?.trim())))
   .map((p) => {
     const content = bySlug[p.slug];
-    if (p.externalUrl) return { ...p, content: '', readingMinutes: content ? readingTime(content) : 0 };
+    if (p.externalUrl) return { ...p, content: '', hasContent: false, readingMinutes: content ? readingTime(content) : 0 };
     if (content === undefined && import.meta.env.DEV) {
       console.warn(`[blog] No Markdown file found for slug "${p.slug}" (expected src/content/blog/${p.slug}.md)`);
     }
-    return { ...p, content: content ?? '_This post has no content yet._', readingMinutes: readingTime(content ?? '') };
+    return { ...p, content: content ?? '_This post has no content yet._', hasContent: Boolean(content?.trim()), readingMinutes: readingTime(content ?? '') };
   })
   .sort((a, b) => b.date.localeCompare(a.date));
 

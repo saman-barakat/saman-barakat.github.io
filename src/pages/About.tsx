@@ -6,16 +6,10 @@ import { education, experience } from '../data/experience';
 import { skillGroups } from '../data/skills';
 import { getIcon } from '../lib/icons';
 import { formatMonth } from '../lib/utils';
-import { useSeo } from '../hooks/useSeo';
 import { Chip, PageHeader, Reveal, SectionHeading } from '../components/ui';
 
 export default function About() {
   const { t, locale } = useLanguage();
-  useSeo({
-    title: 'About',
-    path: '/about',
-    description: 'Biography, experience, education and skills of Saman Barakat, AI Engineer & Researcher.',
-  });
 
   return (
     <>

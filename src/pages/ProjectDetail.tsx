@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, ExternalLink, Layers } from 'lucide-react';
 import { projects } from '../data/projects';
 import { publications } from '../data/publications';
-import { useSeo } from '../hooks/useSeo';
 import ProjectLinks from '../components/ProjectLinks';
 import PublicationItem from '../components/PublicationItem';
 import { StatusBadge } from '../components/ProjectCard';
@@ -15,7 +14,6 @@ export default function ProjectDetail() {
   const { slug } = useParams();
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
-  useSeo({ title: project?.title ?? t("Project not found"), description: project?.summary, path: `/projects/${slug}`, image: project?.image?.endsWith('.svg') ? undefined : project?.image });
 
   if (!project) return <NotFound />;
 
@@ -65,7 +63,7 @@ export default function ProjectDetail() {
           )}
         </div>
         <div className="relative overflow-hidden rounded-2xl border border-border bg-navy shadow-2xl shadow-navy/20">
-          {project.image && <img src={project.image} alt={`${t(project.title)} — ${t("illustration")}`} className="aspect-[16/9] w-full object-cover" />}
+          {project.image && <img src={project.image} alt={`${t(project.title)} — ${t("illustration")}`} width={800} height={450} decoding="async" loading="lazy" className="aspect-[16/9] w-full object-cover" />}
           <div className="absolute left-4 top-4">
             <StatusBadge status={t(project.status)} />
           </div>

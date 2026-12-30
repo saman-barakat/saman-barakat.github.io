@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { profile } from '../data/profile';
+import { pageSeo, jsonLd } from '../lib/seo';
 
 function setMeta(attr: 'name' | 'property', key: string, value: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -12,21 +13,40 @@ function setMeta(attr: 'name' | 'property', key: string, value: string) {
   el.content = value;
 }
 
-/** Sets the page title, description, canonical URL and social meta tags. */
-export function useSeo({ title, description, path, image }: { title?: string; description?: string; path: string; image?: string }) {
-  const { t, language } = useLanguage();
+/** Keep SPA navigation metadata in sync with the prerendered HTML. */
+export function useSeo() {
+  const { pathname } = useLocation();
+  const { language } = useLanguage();
   useEffect(() => {
-    const fullTitle = title ? `${t(title)} · ${profile.name}` : `${profile.name} — ${t(profile.shortTitle)}`;
-    const desc = description ? t(description) : t(profile.intro).slice(0, 160);
-    const url = new URL(path, profile.siteUrl).toString();
-    document.title = fullTitle;
-    setMeta('name', 'description', desc);
-    setMeta('property', 'og:title', fullTitle);
-    setMeta('property', 'og:locale', language === 'es' ? 'es_ES' : 'en_GB');
-    setMeta('property', 'og:description', desc);
-    setMeta('property', 'og:url', url);
-    if (image) setMeta('property', 'og:image', new URL(image, profile.siteUrl).toString());
-    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.href = url;
-  }, [title, description, path, image, t, language]);
+    const seo = pageSeo(pathname, language);
+    document.title = seo.title;
+    document.documentElement.lang = language;
+    setMeta('name', 'description', seo.description);
+    setMeta('name', 'robots', seo.indexable ? 'index, follow' : 'noindex, follow');
+    setMeta('property', 'og:title', seo.title);
+    setMeta('property', 'og:description', seo.description);
+    setMeta('property', 'og:url', seo.canonical);
+    setMeta('property', 'og:locale', seo.locale);
+    setMeta('property', 'og:type', seo.type);
+    setMeta('property', 'og:image', seo.image);
+    setMeta('name', 'twitter:title', seo.title);
+    setMeta('name', 'twitter:description', seo.description);
+    setMeta('name', 'twitter:image', seo.image);
+    document.head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], script#page-schema, meta[property="og:locale:alternate"]').forEach(el => el.remove());
+    if (seo.indexable) {
+      const canonical = document.createElement('link');
+      canonical.rel = 'canonical'; canonical.href = seo.canonical;
+      document.head.append(canonical);
+      for (const alternate of seo.alternates) {
+        const link = document.createElement('link');
+        link.rel = 'alternate'; link.hreflang = alternate.lang; link.href = alternate.href;
+        document.head.append(link);
+      }
+      if (seo.alternates.length) {
+        const alt = document.createElement('meta'); alt.setAttribute('property', 'og:locale:alternate'); alt.content = language === 'en' ? 'es_ES' : 'en_GB'; document.head.append(alt);
+      }
+      const schema = document.createElement('script');
+      schema.id = 'page-schema'; schema.type = 'application/ld+json'; schema.text = jsonLd(seo.schema); document.head.append(schema);
+    }
+  }, [pathname, language]);
 }

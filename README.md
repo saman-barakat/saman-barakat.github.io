@@ -1,6 +1,6 @@
 # saman-barakat.github.io
 
-Personal website of Saman Barakat, AI Engineer & Researcher — **https://saman-barakat.github.io/**
+Personal website of Saman Barakat, AI Engineer & Researcher — **https://samanbarakat.com/**
 
 Built with React, TypeScript, Vite and Tailwind CSS. Every push to `main` is built and published to GitHub Pages automatically by GitHub Actions.
 
@@ -109,3 +109,18 @@ the CV PDF remain in their original language.
 
 Run `node scripts/check-i18n.mjs` with Node.js 22.18+ to check that the main
 portfolio content has Spanish translations.
+
+## Search engine optimization and languages
+
+English is published at `/` and Spanish at `/es/`. The language selector links to
+real crawlable URLs, not a local-storage variant. Each build statically renders
+all eligible pages using React and assigns unique metadata, canonical URLs and
+reciprocal language alternates. English-only local Markdown articles are indexed
+only in English until their content is translated. External article cards still
+link directly to their original publishers.
+
+`npm run build` rebuilds `dist/sitemap.xml`, `dist/robots.txt`, the HTML and
+structured data from the project data, and runs `npm run verify:seo` to check
+canonical URLs, language pairs, sitemap entries, the 404 page and Bing verification.
+The canonical origin is `profile.siteUrl` in `src/data/profile.ts`. Keep the
+custom domain and the `CNAME` file aligned with that value.

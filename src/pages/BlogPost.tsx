@@ -8,7 +8,6 @@ import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
 import { getPost, posts } from '../lib/blog';
 import { profile } from '../data/profile';
 import { formatDate } from '../lib/utils';
-import { useSeo } from '../hooks/useSeo';
 import { ExampleBadge } from '../components/BlogCard';
 import NotFound from './NotFound';
 
@@ -32,25 +31,10 @@ export default function BlogPost() {
   const { t, locale, language } = useLanguage();
   const { slug = '' } = useParams();
   const post = getPost(slug);
-  useSeo({ title: post?.title ?? t("Article not found"), description: post?.description, path: `/blog/${slug}` });
 
-  if (!post) return <NotFound />;
-  if (post.externalUrl) {
-    return (
-      <section className="container-page grid min-h-[50vh] place-items-center py-24 text-center">
-        <div>
-          <p className="eyebrow">{post.publisher ?? 'Medium'}</p>
-          <h1 className="mt-3 max-w-2xl text-3xl font-semibold">{t(post.title)}</h1>
-          {language === "es" && <p className="mt-3 text-sm text-muted">{t("Original article in English")}</p>}
-          <a href={post.externalUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8">
-            {t("Read the article")} <ArrowRight size={16} aria-hidden />
-          </a>
-        </div>
-      </section>
-    );
-  }
+  if (!post || !post.hasContent || post.externalUrl || language === 'es') return <NotFound />;
 
-  const local = posts.filter((p) => !p.externalUrl);
+  const local = posts.filter((p) => !p.externalUrl && p.hasContent);
   const idx = local.findIndex((p) => p.slug === post.slug);
   const newer = local[idx - 1];
   const older = local[idx + 1];
@@ -86,7 +70,6 @@ export default function BlogPost() {
 
       <div className="container-page max-w-3xl py-12">
         {post.image && <img src={post.image} alt="" className="mb-10 aspect-[16/8] w-full rounded-2xl border border-border object-cover" />}
-        {language === "es" && <p className="mb-4 text-sm text-muted">{t("English content")}</p>}
         <div className="prose-article" lang="en">
           <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug, rehypeHighlight]} components={components}>
             {post.content}

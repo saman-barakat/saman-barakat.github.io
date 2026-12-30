@@ -8,7 +8,6 @@ import { publications } from '../data/publications';
 import { posts } from '../lib/blog';
 import BlogCard from '../components/BlogCard';
 import { getIcon } from '../lib/icons';
-import { useSeo } from '../hooks/useSeo';
 import HeroBackground from '../components/HeroBackground';
 import ProjectCard from '../components/ProjectCard';
 import PublicationItem from '../components/PublicationItem';
@@ -24,7 +23,7 @@ function fillTokens(v: string) {
 function Hero() {
   const { t } = useLanguage();
   const item = (i: number) => ({
-    initial: { opacity: 0, y: 16 },
+    initial: false as const,
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.6, delay: 0.08 * i, ease },
   });
@@ -89,7 +88,7 @@ function Hero() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2, ease }}
           className="relative mx-auto w-full max-w-[22rem] lg:max-w-none"
@@ -98,8 +97,6 @@ function Hero() {
             <div className="absolute inset-0 rounded-full border border-dashed border-border" />
             <motion.div
               className="absolute inset-0"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
             >
               <span className="absolute left-1/2 top-0 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-2 shadow-[0_0_14px_var(--accent-2)]" />
               <span className="absolute bottom-[14.6%] left-[14.6%] size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-accent" />
@@ -113,6 +110,7 @@ function Hero() {
                   width={640}
                   height={640}
                   fetchPriority="high"
+                  decoding="async"
                   className="size-full object-cover"
                 />
               </picture>
@@ -138,7 +136,6 @@ function Hero() {
 
 export default function Home() {
   const { t } = useLanguage();
-  useSeo({ path: '/' });
   const featured = projects.filter((p) => p.featured).slice(0, 4);
   const recentPubs = [...publications].sort((a, b) => b.year - a.year).slice(0, 3);
 

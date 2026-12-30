@@ -4,18 +4,12 @@ import { useSearchParams } from 'react-router-dom';
 import { blogCategories } from '../data/blog';
 import { posts } from '../lib/blog';
 import { normalize } from '../lib/utils';
-import { useSeo } from '../hooks/useSeo';
 import BlogCard from '../components/BlogCard';
 import SearchInput from '../components/SearchInput';
 import { EmptyState, FilterButton, PageHeader, Reveal } from '../components/ui';
 
 export default function Blog() {
   const { t } = useLanguage();
-  useSeo({
-    title: 'Blog',
-    path: '/blog',
-    description: 'Articles on AI engineering, LLMs, RAG, software engineering, API engineering and research.',
-  });
   const [params, setParams] = useSearchParams();
   const category = params.get('category') ?? 'All';
   const tag = params.get('tag');

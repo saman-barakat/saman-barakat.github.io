@@ -2,7 +2,6 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { useState, type FormEvent } from 'react';
 import { Check, Copy, Download, Loader2, Mail, MapPin, Send } from 'lucide-react';
 import { profile, socialLinks } from '../data/profile';
-import { useSeo } from '../hooks/useSeo';
 import { SocialIcon } from '../components/BrandIcons';
 import { PageHeader, Reveal } from '../components/ui';
 
@@ -10,7 +9,6 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 export default function Contact() {
   const { t } = useLanguage();
-  useSeo({ title: 'Contact', path: '/contact', description: 'Get in touch with Saman Barakat for research collaborations, AI engineering work or speaking.' });
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState<Status>('idle');
   const [copied, setCopied] = useState(false);

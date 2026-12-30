@@ -1,11 +1,9 @@
 import { useLanguage } from '../i18n/LanguageProvider';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { useSeo } from '../hooks/useSeo';
 
 export default function NotFound() {
   const { t } = useLanguage();
-  useSeo({ title: t("Page not found"), path: '/404' });
   return (
     <section className="container-page grid min-h-[60vh] place-items-center py-24 text-center">
       <div>

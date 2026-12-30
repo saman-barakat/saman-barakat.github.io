@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Calendar, Clock } from 'lucide-react';
 import { postHref, type BlogPost } from '../lib/blog';
 import { formatDate } from '../lib/utils';
+import { localizedPath } from '../lib/seo';
 import { MediumIcon } from './BrandIcons';
 
 export function ExampleBadge() {
@@ -14,10 +15,13 @@ export function ExampleBadge() {
 /** Link that opens external posts in a new tab and internal posts through the router. */
 function PostLink({ post, className, children, ...rest }: { post: BlogPost; className?: string; children: ReactNode; tabIndex?: number; 'aria-hidden'?: boolean; 'aria-label'?: string }) {
   const { href, external } = postHref(post);
+  const { language } = useLanguage();
   return external ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...rest}>
       {children}
     </a>
+  ) : language === 'es' ? (
+    <a href={localizedPath(href, 'en')} hrefLang="en" className={className} {...rest}>{children}</a>
   ) : (
     <Link to={href} className={className} {...rest}>
       {children}

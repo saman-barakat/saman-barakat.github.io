@@ -1,53 +1,50 @@
-// Runs after `vite build`.
-//  1. Copies index.html into a folder for every route (e.g. dist/about/index.html)
-//     so that GitHub Pages serves real pages for direct links and search engines.
-//  2. Writes 404.html as a fallback for any other path (the app shows its own 404 page).
-//  3. Generates sitemap.xml from the routes and the slugs in the data files.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+// Use the very same React app for static rendering and browser navigation.
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { render, pageSeo, localizedPath, routes, jsonLd, SITE } from '../.prerender/entry-server.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const SITE = 'https://saman-barakat.github.io';
-
-const slugsFrom = (file) => {
-  const src = readFileSync(join(root, file), 'utf8');
-  return [...src.matchAll(/^\s*slug:\s*'([^']+)'/gm)].map((m) => m[1]);
-};
-const draftSlugs = (() => {
-  const src = readFileSync(join(root, 'src/data/blog.ts'), 'utf8');
-  return [...src.matchAll(/slug:\s*'([^']+)'[^}]*?draft:\s*true/gs)].map((m) => m[1]);
-})();
-
-const routes = [
-  '/',
-  '/about',
-  '/projects',
-  '/publications',
-  '/blog',
-  '/contact',
-  ...slugsFrom('src/data/projects.ts').map((s) => `/projects/${s}`),
-  ...slugsFrom('src/data/blog.ts')
-    .filter((s) => !draftSlugs.includes(s) && existsSync(join(root, 'src/content/blog', `${s}.md`)))
-    .map((s) => `/blog/${s}`),
-];
-
-const html = readFileSync(join(dist, 'index.html'), 'utf8');
-for (const r of routes) {
-  if (r === '/') continue;
-  const dir = join(dist, r);
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-  const page = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${SITE}${r}"`).replace(/<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${SITE}${r}"`);
-  writeFileSync(join(dir, 'index.html'), page);
+const template = readFileSync(join(dist, 'index.html'), 'utf8');
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
+const meta = (attr, key, value) => `<meta ${attr}="${esc(key)}" content="${esc(value)}">`;
+function makeHead(seo, lang) {
+  return [
+    `<title>${esc(seo.title)}</title>`,
+    meta('name', 'description', seo.description),
+    meta('name', 'robots', seo.indexable ? 'index, follow' : 'noindex, follow'),
+    ...(seo.indexable ? [`<link rel="canonical" href="${esc(seo.canonical)}">`] : []),
+    ...seo.alternates.map(a => `<link rel="alternate" hreflang="${a.lang}" href="${esc(a.href)}">`),
+    ...Object.entries({'og:type': seo.type, 'og:site_name': 'Saman Barakat', 'og:title': seo.title, 'og:description': seo.description, 'og:url': seo.canonical, 'og:image': seo.image, 'og:image:width': '1200', 'og:image:height': '630', 'og:locale': seo.locale}).map(([k,v]) => meta('property', k, v)),
+    ...(seo.alternates.length ? [meta('property', 'og:locale:alternate', lang === 'en' ? 'es_ES' : 'en_GB')] : []),
+    ...Object.entries({'twitter:card':'summary_large_image', 'twitter:site':'@SamanAlias', 'twitter:title':seo.title, 'twitter:description':seo.description, 'twitter:image':seo.image}).map(([k,v]) => meta('name', k,v)),
+    ...(seo.schema ? [`<script id="page-schema" type="application/ld+json">${jsonLd(seo.schema)}</script>`] : []),
+  ].join('\n    ');
 }
-writeFileSync(join(dist, '404.html'), html);
-
-const today = new Date().toISOString().slice(0, 10);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map((r) => `  <url><loc>${SITE}${r}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
-</urlset>
-`;
+function htmlFor(path, lang) {
+  const seo = pageSeo(path, lang);
+  const location = localizedPath(path, lang);
+  const markup = render(path, lang);
+  if (!markup.includes('<h1')) throw new Error(`Missing prerendered heading: ${location}`);
+  return template.replace('<html lang="en">', `<html lang="${lang}">`)
+    .replace('<!-- SEO_HEAD -->', () => makeHead(seo, lang))
+    .replace('<div id="root"></div>', () => `<div id="root" data-prerendered="${esc(location)}">${markup}</div>`);
+}
+const entries = routes.flatMap(route => (route.localized ? ['en', 'es'] : ['en']).map(lang => ({...route, lang})));
+for (const {path, lang} of entries) {
+  const dir = join(dist, localizedPath(path, lang));
+  mkdirSync(dir, {recursive: true});
+  writeFileSync(join(dir, 'index.html'), htmlFor(path, lang));
+}
+// GitHub Pages serves this file with an HTTP 404 for unknown paths.
+writeFileSync(join(dist, '404.html'), htmlFor('/404', 'en'));
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.map(({path,lang}) => {
+  const seo = pageSeo(path,lang);
+  return `  <url><loc>${esc(seo.canonical)}</loc>${seo.alternates.map(a => `<xhtml:link rel="alternate" hreflang="${a.lang}" href="${esc(a.href)}"/>`).join('')}</url>`;
+}).join('\n')}\n</urlset>\n`;
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
-console.log(`postbuild: ${routes.length} routes, 404.html and sitemap.xml written.`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+copyFileSync(join(root, 'CNAME'), join(dist, 'CNAME'));
+rmSync(join(root, '.prerender'), {recursive:true,force:true});
+console.log(`Prerendered ${entries.length} crawlable pages in English and Spanish, 404, sitemap and robots.txt.`);

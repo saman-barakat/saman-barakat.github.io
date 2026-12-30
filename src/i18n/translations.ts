@@ -3,6 +3,7 @@ export type Language = 'en' | 'es';
 // English source text is the stable key. Add Spanish translations here when adding
 // portfolio content. Untranslated content gracefully falls back to English.
 const spanish: Readonly<Record<string, string>> = {
+  "Saman Barakat is an AI engineer and researcher in Seville, Spain, specializing in LLMs, RAG, software engineering and Web APIs.": "Saman Barakat es ingeniero de IA e investigador en Sevilla, especializado en LLM, RAG, ingeniería del software y API web.",
   "Home": "Inicio",
   "About": "Sobre mí",
   "Projects": "Proyectos",

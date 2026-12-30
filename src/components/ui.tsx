@@ -7,7 +7,7 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 18 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
@@ -53,7 +53,7 @@ export function PageHeader({ eyebrow, title, description, children }: { eyebrow:
         aria-hidden
       />
       <div className="container-page relative py-16 sm:py-20">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <p className="eyebrow mb-4">{eyebrow}</p>
           <h1 className="max-w-3xl text-4xl font-semibold sm:text-5xl">{title}</h1>
           {description && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{description}</p>}

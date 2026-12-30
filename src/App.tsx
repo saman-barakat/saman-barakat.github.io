@@ -1,23 +1,19 @@
 import { useLanguage } from './i18n/LanguageProvider';
-import { lazy, Suspense } from 'react';
+import { Suspense, type ComponentType } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
+import { useSeo } from './hooks/useSeo';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import ProjectDetail from './pages/ProjectDetail';
-import Publications from './pages/Publications';
-import Blog from './pages/Blog';
-import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 
-// The Markdown renderer is only downloaded when an article is opened.
-const BlogPost = lazy(() => import('./pages/BlogPost'));
+export type PageComponents = Record<'About' | 'Projects' | 'ProjectDetail' | 'Publications' | 'Blog' | 'BlogPost' | 'Contact', ComponentType>;
 
-export default function App() {
+export default function App({ pages }: { pages: PageComponents }) {
   const { t } = useLanguage();
   const location = useLocation();
+  useSeo();
+  const { About, Projects, ProjectDetail, Publications, Blog, BlogPost, Contact } = pages;
   return (
     <MotionConfig reducedMotion="user">
       <Layout>

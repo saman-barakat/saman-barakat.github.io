@@ -4,18 +4,12 @@ import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { projectCategories, projects } from '../data/projects';
 import { normalize } from '../lib/utils';
-import { useSeo } from '../hooks/useSeo';
 import ProjectCard from '../components/ProjectCard';
 import SearchInput from '../components/SearchInput';
 import { EmptyState, FilterButton, PageHeader } from '../components/ui';
 
 export default function Projects() {
   const { t } = useLanguage();
-  useSeo({
-    title: 'Projects',
-    path: '/projects',
-    description: 'Research tools, AI and RAG applications, and API engineering projects by Saman Barakat.',
-  });
   const [params, setParams] = useSearchParams();
   const category = params.get('category') ?? 'All';
   const [query, setQuery] = useState('');
