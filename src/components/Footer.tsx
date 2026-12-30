@@ -4,6 +4,7 @@ import { Mail } from 'lucide-react';
 import { navItems } from '../data/navigation';
 import { profile, socialLinks } from '../data/profile';
 import { SocialIcon } from './BrandIcons';
+import AnalyticsConsent from './AnalyticsConsent';
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -52,7 +53,10 @@ export default function Footer() {
       <div className="border-t border-border">
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {profile.name}. {t("All rights reserved.")}</p>
-          <p>{t("Built with React, TypeScript & Tailwind · Hosted on GitHub Pages")}</p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
+            <AnalyticsConsent />
+            <p>{t("Built with React, TypeScript & Tailwind · Hosted on GitHub Pages")}</p>
+          </div>
         </div>
       </div>
     </footer>

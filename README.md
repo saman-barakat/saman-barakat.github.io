@@ -124,3 +124,13 @@ structured data from the project data, and runs `npm run verify:seo` to check
 canonical URLs, language pairs, sitemap entries, the 404 page and Bing verification.
 The canonical origin is `profile.siteUrl` in `src/data/profile.ts`. Keep the
 custom domain and the `CNAME` file aligned with that value.
+
+## Analytics
+
+The shared HTML template initializes Google Tag Manager container `GTM-TN4MXWFW`
+with basic consent mode: it loads only after an analytics opt-in. Advertising
+consent defaults remain denied. Visitors can revise their choice using the
+English/Spanish footer control. The choice is stored locally for 180 days.
+Configure and publish a Google Analytics tag with the appropriate GA4 destination
+in GTM, and verify single-page navigation in Tag Assistant and Analytics Realtime.
+`npm run verify:analytics` checks the consent logic and generated pages.

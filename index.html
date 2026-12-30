@@ -9,6 +9,63 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Google Tag Manager: basic consent mode (analytics only). -->
+    <script id="analytics-consent">
+      (function () {
+        var key = 'site-analytics-consent-v1';
+        var ttl = 180 * 24 * 60 * 60 * 1000;
+        var choice = null;
+        var loaded = false;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        function consent(analytics) {
+          return { analytics_storage: analytics, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+        }
+        window.gtag('consent', 'default', consent('denied'));
+        try {
+          var saved = JSON.parse(localStorage.getItem(key) || 'null');
+          if (saved && Date.now() - saved.timestamp < ttl && (saved.choice === 'granted' || saved.choice === 'denied')) choice = saved.choice;
+        } catch (e) { /* storage unavailable */ }
+        function start() {
+          if (loaded) return;
+          loaded = true;
+          window.gtag('consent', 'update', consent('granted'));
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          var tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TN4MXWFW';
+          document.head.appendChild(tag);
+        }
+        function clearAnalyticsCookies() {
+          document.cookie.split(';').forEach(function (item) {
+            var name = item.split('=')[0].trim();
+            if (!/^(_ga(?:_|$)|_gid$|_gat(?:_|$))/.test(name)) return;
+            var expired = name + '=; Max-Age=0; path=/; SameSite=Lax; Secure';
+            document.cookie = expired;
+            document.cookie = expired + '; domain=' + window.location.hostname;
+            if (/(^|\.)samanbarakat\.com$/.test(window.location.hostname)) document.cookie = expired + '; domain=samanbarakat.com';
+          });
+        }
+        window.siteAnalytics = {
+          getChoice: function () { return choice; },
+          setChoice: function (next) {
+            if (next !== 'granted' && next !== 'denied') return;
+            choice = next;
+            try { localStorage.setItem(key, JSON.stringify({ choice: next, timestamp: Date.now() })); } catch (e) { /* storage unavailable */ }
+            if (next === 'granted') start();
+            else {
+              clearAnalyticsCookies();
+              if (loaded) {
+                window.gtag('consent', 'update', consent('denied'));
+                window.location.reload();
+              }
+            }
+          }
+        };
+        if (choice === 'granted') start();
+        else clearAnalyticsCookies();
+      })();
+    </script>
     <!-- SEO_HEAD -->
 
     <!-- Apply the saved / system theme before first paint to avoid a flash -->
