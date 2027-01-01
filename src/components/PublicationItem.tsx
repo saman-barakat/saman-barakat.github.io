@@ -1,6 +1,6 @@
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from './Link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown, Copy, ExternalLink, FileText, FolderGit2, GraduationCap, Quote } from 'lucide-react';
 import type { Publication } from '../types';
@@ -44,7 +44,7 @@ export default function PublicationItem({ pub, compact = false, showYear = true 
   const [copied, setCopied] = useState(false);
   const bib = toBibTeX(pub);
   const link = pub.url ?? (pub.doi ? `https://doi.org/${pub.doi}` : undefined);
-  const details = [pub.volume && `vol. ${pub.volume}`, pub.issue && `no. ${pub.issue}`, pub.pages && `pp. ${pub.pages}`, pub.publisher].filter(Boolean).join(', ');
+  const details = [pub.volume && `vol. ${pub.volume}`, pub.issue && `${t('no.')} ${pub.issue}`, pub.pages && `pp. ${pub.pages}`, pub.publisher].filter(Boolean).join(', ');
 
   const copy = async () => {
     try {

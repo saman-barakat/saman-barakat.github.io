@@ -1,6 +1,7 @@
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
+import Link, { withSlash } from './Link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { navItems } from '../data/navigation';
@@ -120,7 +121,7 @@ export default function Header() {
               return (
                 <li key={to}>
                   <NavLink
-                    to={to}
+                    to={withSlash(to)}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
                       'relative flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
@@ -176,7 +177,7 @@ export default function Header() {
                 return (
                   <li key={to}>
                     <NavLink
-                      to={to}
+                      to={withSlash(to)}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
                         'flex min-h-12 items-center gap-3 rounded-xl px-3 text-base font-medium',

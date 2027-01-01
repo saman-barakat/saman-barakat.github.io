@@ -1,5 +1,5 @@
 import { useLanguage } from '../i18n/LanguageProvider';
-import { Link } from 'react-router-dom';
+import Link from './Link';
 import { Mail } from 'lucide-react';
 import { navItems } from '../data/navigation';
 import { profile, socialLinks } from '../data/profile';

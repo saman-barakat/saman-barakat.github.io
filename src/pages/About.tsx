@@ -1,6 +1,6 @@
 import { useLanguage } from '../i18n/LanguageProvider';
 import { Briefcase, Download, GraduationCap, Languages, Mail, MapPin } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from '../components/Link';
 import { profile } from '../data/profile';
 import { education, experience } from '../data/experience';
 import { skillGroups } from '../data/skills';

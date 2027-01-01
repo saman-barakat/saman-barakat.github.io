@@ -1,5 +1,5 @@
 import { useLanguage } from '../i18n/LanguageProvider';
-import { Link } from 'react-router-dom';
+import Link from '../components/Link';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpen, Download, FolderGit2, Mail, MapPin } from 'lucide-react';
 import { highlights, interests, profile, socialLinks } from '../data/profile';

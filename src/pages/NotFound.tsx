@@ -1,5 +1,5 @@
 import { useLanguage } from '../i18n/LanguageProvider';
-import { Link } from 'react-router-dom';
+import Link from '../components/Link';
 import { ArrowLeft } from 'lucide-react';
 
 export default function NotFound() {

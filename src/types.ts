@@ -60,6 +60,9 @@ export interface Project {
   featured?: boolean;
   /** Optional context line, e.g. where the project was developed */
   context?: string;
+  /** Title and description for search results (falls back to title and summary). Keep under ~60 and ~155 characters. */
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export type PublicationType = 'Journal' | 'Conference' | 'Workshop' | 'Tool Demo' | 'Preprint';

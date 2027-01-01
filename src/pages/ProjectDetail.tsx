@@ -1,5 +1,6 @@
 import { useLanguage } from '../i18n/LanguageProvider';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import Link from '../components/Link';
 import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, ExternalLink, Layers } from 'lucide-react';
 import { projects } from '../data/projects';
 import { publications } from '../data/publications';

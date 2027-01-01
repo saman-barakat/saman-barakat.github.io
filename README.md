@@ -6,7 +6,7 @@ Built with React, TypeScript, Vite and Tailwind CSS. Every push to `main` is bui
 
 ## Run locally
 
-Requires Node.js 20 or newer.
+Requires Node.js 22.18 or newer.
 
 ```bash
 npm install
@@ -46,6 +46,8 @@ Add an entry to `src/data/projects.ts`. Link buttons only appear for links that 
   image: '/images/projects/my-project.png',
   featured: true,
   links: { github: 'https://github.com/…', demo: '', docs: '', paper: '' },
+  seoTitle: 'My Project: what it does',      // search result title, optional
+  seoDescription: 'Up to 155 characters.',   // search result text, optional
 },
 ```
 
@@ -107,8 +109,8 @@ Publication titles retain the original English title below the Spanish translati
 and citations always use the original bibliographic data. External articles and
 the CV PDF remain in their original language.
 
-Run `node scripts/check-i18n.mjs` with Node.js 22.18+ to check that the main
-portfolio content has Spanish translations.
+`npm run verify:i18n` (Node.js 22.18+, also part of the build) checks that the
+portfolio content, interface text and search titles have Spanish translations.
 
 ## Search engine optimization and languages
 

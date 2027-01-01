@@ -27,3 +27,21 @@ assert.equal(translate('en', 'Home'), 'Home');
 assert.equal(translate('es', 'Untranslated test string'), 'Untranslated test string');
 assert.equal(translate('es', 'constructor'), 'constructor');
 console.log(`Verified ${content.length} translated content entries and English fallback.`);
+
+// Every literal passed to t("…") in the interface, and every search title and description, needs Spanish too.
+const { readdirSync, readFileSync } = await import('node:fs');
+const sameInBoth = new Set(['Blog', 'Chatbots']);
+const missing = new Set();
+for (const dir of ['src/pages', 'src/components']) {
+  for (const file of readdirSync(dir)) {
+    const source = readFileSync(`${dir}/${file}`, 'utf8');
+    for (const [, , text] of source.matchAll(/\bt\((["'])((?:(?!\1).)+)\1\)/g)) {
+      if (!sameInBoth.has(text) && translate('es', text) === text) missing.add(`${file}: ${text}`);
+    }
+  }
+}
+for (const text of projects.flatMap((p) => [p.seoTitle, p.seoDescription, p.context, p.status, ...p.categories]).filter(Boolean)) {
+  if (translate('es', text) === text) missing.add(`projects.ts: ${text}`);
+}
+assert.deepEqual([...missing], [], 'Interface text without a Spanish translation');
+console.log('Verified interface text and project search titles in Spanish.');

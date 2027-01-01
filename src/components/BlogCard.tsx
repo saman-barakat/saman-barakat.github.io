@@ -1,6 +1,6 @@
 import { useLanguage } from '../i18n/LanguageProvider';
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import Link from './Link';
 import { ArrowRight, ArrowUpRight, Calendar, Clock } from 'lucide-react';
 import { postHref, type BlogPost } from '../lib/blog';
 import { formatDate } from '../lib/utils';

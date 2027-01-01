@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/postbuild.mjs && npm run verify:seo && npm run verify:analytics",
+    "build": "tsc -b && npm run verify:i18n && vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/postbuild.mjs && npm run verify:seo && npm run verify:analytics",
     "preview": "vite preview",
     "typecheck": "tsc -b",
+    "verify:i18n": "node scripts/check-i18n.mjs",
     "verify:seo": "node scripts/verify-seo.mjs",
     "verify:analytics": "node scripts/verify-analytics.mjs"
   },
