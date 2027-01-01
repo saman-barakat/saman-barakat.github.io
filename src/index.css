@@ -4,36 +4,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ── Design tokens ─────────────────────────────────────────────
-   Change the palette here; every component uses these tokens. */
+   Change the palette here; every component uses these tokens.
+   Cobalt and sun yellow come from Seville's glazed tiles. */
 :root {
-  --bg: #f6f7f9;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --border: #dfe4ec;
-  --fg: #0d1626;
-  --muted: #4f5b6d;
-  --subtle: #7a8597;
-  --accent: #1d5fd1;        /* blue */
-  --accent-2: #0e8fa8;      /* cyan */
-  --accent-soft: #e6eefc;
-  --navy: #0b1b33;
-  --ring: #1d5fd1;
-  --grid: rgba(13, 22, 38, 0.045);
+  --surface-2: #eef2fc;
+  --border: #d3dbef;
+  --fg: #14204a;
+  --muted: #46527a;
+  --subtle: #5d6890;
+  --accent: #1f3fb0;
+  --accent-soft: #e6ecfc;
+  --cobalt: #1f3fb0;        /* hero and closing band */
+  --sun: #f5bd3d;
+  --ok: #14704f;
+  --bad: #b3261e;
+  --ring: #1f3fb0;
 }
 .dark {
-  --bg: #0a111e;
-  --surface: #101a2b;
-  --surface-2: #152137;
-  --border: #1f2c44;
-  --fg: #e8edf5;
-  --muted: #a3afc2;
-  --subtle: #74819a;
-  --accent: #5b9bff;
-  --accent-2: #2fd0e6;
-  --accent-soft: #14284a;
-  --navy: #0b1b33;
-  --ring: #5b9bff;
-  --grid: rgba(148, 170, 210, 0.05);
+  --bg: #0e1430;
+  --surface: #141c40;
+  --surface-2: #1b2550;
+  --border: #2f3b6e;
+  --fg: #eceffb;
+  --muted: #b6bfe2;
+  --subtle: #98a3cd;
+  --accent: #a3b6ff;
+  --accent-soft: #222e63;
+  --cobalt: #1a3190;
+  --sun: #f5bd3d;
+  --ok: #6fd6ac;
+  --bad: #ff9d93;
+  --ring: #a3b6ff;
 }
 
 @theme inline {
@@ -45,11 +48,13 @@
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
   --color-accent-soft: var(--accent-soft);
-  --color-navy: var(--navy);
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Sora Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-cobalt: var(--cobalt);
+  --color-sun: var(--sun);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -60,11 +65,13 @@
   }
   body {
     @apply bg-bg text-fg font-sans antialiased;
-    font-feature-settings: 'cv11', 'ss01';
     overflow-x: hidden;
   }
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight;
+    @apply font-display;
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
   ::selection {
     background: color-mix(in srgb, var(--accent) 25%, transparent);
@@ -72,7 +79,7 @@
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
 }
 
@@ -84,46 +91,41 @@
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease !important;
 }
 
-.bg-grid {
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
 }
 
 @utility eyebrow {
-  @apply font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-2;
+  @apply text-sm font-semibold text-muted;
 }
 
 @utility card {
-  @apply rounded-2xl border border-border bg-surface;
+  @apply rounded-lg border border-border bg-surface;
 }
 
 @utility chip {
-  @apply inline-flex items-center rounded-full border border-border bg-surface-2/60 px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted;
+  @apply inline-flex items-center rounded bg-surface-2 px-2 py-0.5 text-[13px] text-muted;
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-2;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2.5 text-[15px] font-semibold transition-colors;
 }
 @utility btn-primary {
-  @apply btn bg-fg text-bg hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/15;
+  @apply btn bg-accent text-white hover:bg-fg dark:text-[#0e1430];
 }
 @utility btn-accent {
-  @apply btn bg-accent text-white hover:-translate-y-0.5 hover:brightness-110 dark:text-[#06101f];
+  @apply btn bg-accent text-white hover:bg-fg dark:text-[#0e1430];
 }
 @utility btn-ghost {
-  @apply btn border border-border bg-surface text-fg hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent;
+  @apply btn border border-border bg-surface text-fg hover:border-accent hover:text-accent;
 }
 @utility btn-sm {
-  @apply min-h-9 rounded-lg px-3 py-1.5 text-xs;
+  @apply min-h-10 px-3 py-1.5 text-sm;
 }
 
 /* Inputs */
 @utility field {
-  @apply w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
+  @apply w-full rounded-md border border-border bg-surface px-3.5 py-2.5 text-base text-fg placeholder:text-subtle transition-colors focus:border-accent focus:outline-2 focus:outline-accent;
 }
 
 /* ── Markdown article styles ── */
@@ -131,8 +133,8 @@
   @apply prose prose-slate max-w-none dark:prose-invert;
   --tw-prose-links: var(--accent);
   --tw-prose-invert-links: var(--accent);
-  --tw-prose-pre-bg: #0c1628;
-  --tw-prose-invert-pre-bg: #070d18;
+  --tw-prose-pre-bg: #14246b;
+  --tw-prose-invert-pre-bg: #0a0f26;
 }
 .prose-article :where(h2, h3) {
   @apply font-display scroll-mt-24;
@@ -175,4 +177,14 @@
 .prose-article :where(blockquote p:first-of-type)::before,
 .prose-article :where(blockquote p:last-of-type)::after {
   content: none;
+}
+
+/* Closing band and hero sit on cobalt, so focus rings switch to yellow. */
+.on-cobalt {
+  background: var(--cobalt);
+  color: #fff;
+  --ring: var(--sun);
+}
+.text-link {
+  @apply font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
 }

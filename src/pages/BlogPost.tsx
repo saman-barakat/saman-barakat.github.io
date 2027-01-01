@@ -1,5 +1,6 @@
 import { useLanguage } from '../i18n/LanguageProvider';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import Link from '../components/Link';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
@@ -42,13 +43,12 @@ export default function BlogPost() {
   return (
     <article className="pb-8">
       <header className="relative overflow-hidden border-b border-border">
-        <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
         <div className="container-page relative max-w-3xl py-12 sm:py-16">
           <Link to="/blog" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
             <ArrowLeft size={15} aria-hidden /> {t("All articles")}
           </Link>
           <div className="mt-8 flex flex-wrap items-center gap-2">
-            <Link to={`/blog?category=${encodeURIComponent(post.category)}`} className="font-mono text-xs uppercase tracking-wider text-accent-2 hover:underline">
+            <Link to={`/blog?category=${encodeURIComponent(post.category)}`} className="text-sm font-semibold text-accent hover:underline">
               {t(post.category)}
             </Link>
             {post.example && <ExampleBadge />}
@@ -69,7 +69,7 @@ export default function BlogPost() {
       </header>
 
       <div className="container-page max-w-3xl py-12">
-        {post.image && <img src={post.image} alt="" className="mb-10 aspect-[16/8] w-full rounded-2xl border border-border object-cover" />}
+        {post.image && <img src={post.image} alt="" className="mb-10 aspect-[16/8] w-full rounded-lg border border-border object-cover" />}
         <div className="prose-article" lang="en">
           <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug, rehypeHighlight]} components={components}>
             {post.content}

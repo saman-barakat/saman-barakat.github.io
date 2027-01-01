@@ -1,12 +1,13 @@
 import { useLanguage } from '../i18n/LanguageProvider';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import Link from '../components/Link';
 import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, ExternalLink, Layers } from 'lucide-react';
 import { projects } from '../data/projects';
 import { publications } from '../data/publications';
 import ProjectLinks from '../components/ProjectLinks';
 import PublicationItem from '../components/PublicationItem';
 import { StatusBadge } from '../components/ProjectCard';
-import { Chip, Reveal } from '../components/ui';
+import { Chip } from '../components/ui';
 import NotFound from './NotFound';
 
 export default function ProjectDetail() {
@@ -62,7 +63,7 @@ export default function ProjectDetail() {
             <p className="mt-8 text-sm text-subtle">{t("Links to the code and live application will be added soon.")}</p>
           )}
         </div>
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-navy shadow-2xl shadow-navy/20">
+        <div className="relative overflow-hidden rounded-lg border border-border bg-cobalt ">
           {project.image && <img src={project.image} alt={`${t(project.title)} — ${t("illustration")}`} width={800} height={450} decoding="async" loading="lazy" className="aspect-[16/9] w-full object-cover" />}
           <div className="absolute left-4 top-4">
             <StatusBadge status={t(project.status)} />
@@ -80,28 +81,28 @@ export default function ProjectDetail() {
           </div>
 
           {project.highlights && (
-            <Reveal>
+            <div>
               <h2 className="mt-12 text-2xl font-semibold">{t("Key capabilities")}</h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {project.highlights.map((h) => (
                   <li key={h} className="card flex items-start gap-3 p-4 text-sm">
-                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-accent-2" aria-hidden />
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
                     {t(h)}
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           )}
 
           {related.length > 0 && (
-            <Reveal>
+            <div>
               <h2 className="mt-12 text-2xl font-semibold">{t("Related publications")}</h2>
-              <div className="mt-5 grid gap-4">
+              <div className="mt-5">
                 {related.map((p) => (
                   <PublicationItem key={p.id} pub={p} compact />
                 ))}
               </div>
-            </Reveal>
+            </div>
           )}
         </div>
 

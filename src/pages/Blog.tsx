@@ -6,7 +6,7 @@ import { posts } from '../lib/blog';
 import { normalize } from '../lib/utils';
 import BlogCard from '../components/BlogCard';
 import SearchInput from '../components/SearchInput';
-import { EmptyState, FilterButton, PageHeader, Reveal } from '../components/ui';
+import { EmptyState, FilterButton, PageHeader } from '../components/ui';
 
 export default function Blog() {
   const { t } = useLanguage();
@@ -41,7 +41,6 @@ export default function Blog() {
   return (
     <>
       <PageHeader
-        eyebrow={t("Blog")}
         title={t("Notes on AI, LLMs & software engineering")}
         description={t("Technical articles, research summaries, tutorials and lessons learned from building intelligent software.")}
       />
@@ -72,13 +71,7 @@ export default function Blog() {
         {filtered.length === 0 ? (
           <EmptyState>{t("No articles found.")}</EmptyState>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 3) * 0.05}>
-                <BlogCard post={p} />
-              </Reveal>
-            ))}
-          </div>
+          <div>{filtered.map((p) => <BlogCard key={p.slug} post={p} as="h2" />)}</div>
         )}
       </section>
     </>

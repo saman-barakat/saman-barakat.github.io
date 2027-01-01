@@ -8,7 +8,7 @@ import { normalize } from '../lib/utils';
 import PublicationItem from '../components/PublicationItem';
 import SearchInput from '../components/SearchInput';
 import { SocialIcon } from '../components/BrandIcons';
-import { EmptyState, FilterButton, PageHeader, Reveal } from '../components/ui';
+import { EmptyState, FilterButton, PageHeader } from '../components/ui';
 
 export default function Publications() {
   const { t } = useLanguage();
@@ -41,23 +41,22 @@ export default function Publications() {
   return (
     <>
       <PageHeader
-        eyebrow={t("Publications")}
         title={t("Research publications")}
         description={t("Peer-reviewed articles and papers on Web API engineering, LLMs for software engineering, and related topics.")}
       >
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <div className="flex flex-wrap gap-x-6 gap-y-2 rounded-2xl border border-border bg-surface/80 px-5 py-3 backdrop-blur">
-            <span className="text-sm">
-              <strong className="font-display text-lg">{publications.length}</strong> <span className="text-muted">{t("total")}</span>
+          <div className="flex flex-wrap gap-x-6 gap-y-1">
+            <span className="">
+              <strong className="font-display text-lg">{publications.length}</strong> <span className="text-white/80">{t("total")}</span>
             </span>
             {stats.map((s) => (
               <span key={s.t} className="text-sm">
-                <strong className="font-display text-lg">{s.n}</strong> <span className="text-muted">{t(s.t).toLowerCase()}</span>
+                <strong className="font-display text-lg">{s.n}</strong> <span className="text-white/80">{t(s.t).toLowerCase()}</span>
               </span>
             ))}
           </div>
           {scholar && (
-            <a href={scholar.url} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            <a href={scholar.url} target="_blank" rel="noopener noreferrer" className="btn border border-white/50 text-white hover:bg-white hover:text-[#14204a]">
               <SocialIcon platform="scholar" size={16} /> Google Scholar
             </a>
           )}
@@ -107,20 +106,19 @@ export default function Publications() {
           <div className="space-y-12">
             {grouped.map(([y, items]) => (
               <section key={y} aria-labelledby={`year-${y}`}>
-                <div className="sticky top-16 z-10 -mx-1 mb-4 flex items-center gap-4 bg-bg/85 px-1 py-2 backdrop-blur">
+                <div className="sticky top-16 z-10 -mx-1 mb-4 flex items-center gap-4 bg-bg px-1 py-2">
                   <h2 id={`year-${y}`} className="font-display text-2xl font-semibold">
                     {y}
                   </h2>
-                  <span className="h-px flex-1 bg-border" />
-                  <span className="font-mono text-xs text-subtle">
+                  <span className="text-[15px] text-subtle">
                     {items.length} {items.length === 1 ? t("paper") : t("papers")}
                   </span>
                 </div>
-                <div className="grid gap-4">
-                  {items.map((p, i) => (
-                    <Reveal key={p.id} delay={Math.min(i, 4) * 0.04}>
+                <div>
+                  {items.map((p) => (
+                    <div key={p.id}>
                       <PublicationItem pub={p} showYear={false} />
-                    </Reveal>
+                    </div>
                   ))}
                 </div>
               </section>

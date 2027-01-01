@@ -32,7 +32,7 @@ export default function AnalyticsConsent() {
         {es ? 'Preferencias de analítica' : 'Analytics preferences'}
       </button>
       {open && (
-        <section id="analytics-preferences" aria-labelledby="analytics-preferences-title" className="fixed inset-x-4 bottom-4 z-[110] mx-auto max-w-xl rounded-2xl border border-border bg-surface p-5 text-sm text-fg shadow-xl sm:left-auto sm:right-6 sm:bottom-6 sm:mx-0">
+        <section id="analytics-preferences" aria-labelledby="analytics-preferences-title" className="fixed inset-x-4 bottom-4 z-[110] mx-auto max-w-xl rounded-lg border border-border bg-surface p-5 text-sm text-fg shadow-xl sm:left-auto sm:right-6 sm:bottom-6 sm:mx-0">
           <h2 id="analytics-preferences-title" className="font-display text-lg font-semibold">{es ? 'Analítica opcional' : 'Optional analytics'}</h2>
           <p className="mt-2 leading-relaxed text-muted">
             {es ? 'Con tu permiso, utilizo Google Analytics para entender cómo se usa este sitio web. Puede guardar cookies de analítica; no habilito el consentimiento publicitario. Puedes cambiar tu elección en cualquier momento desde el pie de página.' : 'With your permission, I use Google Analytics to understand how this website is used. It may store analytics cookies; advertising consent stays off. You can change your choice at any time using the footer.'}

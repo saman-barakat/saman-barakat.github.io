@@ -10,16 +10,9 @@ export interface SocialLink {
   handle?: string;
 }
 
-export interface Highlight {
-  value: string;
-  label: string;
-}
-
 export interface Interest {
   title: string;
   description: string;
-  /** Name of a Lucide icon registered in src/lib/icons.ts */
-  icon: string;
 }
 
 export type ProjectCategory =
@@ -60,6 +53,9 @@ export interface Project {
   featured?: boolean;
   /** Optional context line, e.g. where the project was developed */
   context?: string;
+  /** Title and description for search results (falls back to title and summary). Keep under ~60 and ~155 characters. */
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export type PublicationType = 'Journal' | 'Conference' | 'Workshop' | 'Tool Demo' | 'Preprint';
@@ -109,7 +105,6 @@ export interface EducationItem {
 
 export interface SkillGroup {
   title: string;
-  icon: string;
   skills: string[];
 }
 

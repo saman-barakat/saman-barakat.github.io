@@ -1,5 +1,5 @@
 import { useLanguage } from '../i18n/LanguageProvider';
-import { Link } from 'react-router-dom';
+import Link from './Link';
 import { Mail } from 'lucide-react';
 import { navItems } from '../data/navigation';
 import { profile, socialLinks } from '../data/profile';
@@ -9,7 +9,7 @@ import AnalyticsConsent from './AnalyticsConsent';
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer className="mt-24 border-t border-border bg-surface/50">
+    <footer className="border-t border-border">
       <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-lg font-semibold">{profile.name}</p>
@@ -41,7 +41,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={s.label}
                   title={s.label}
-                  className="grid size-10 place-items-center rounded-xl border border-border bg-surface text-muted transition hover:-translate-y-0.5 hover:text-accent"
+                  className="grid size-10 place-items-center rounded-md border border-border bg-surface text-muted transition-colors hover:text-accent"
                 >
                   <SocialIcon platform={s.platform} size={17} />
                 </a>
@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-2 py-5 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {profile.name}. {t("All rights reserved.")}</p>
           <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
             <AnalyticsConsent />

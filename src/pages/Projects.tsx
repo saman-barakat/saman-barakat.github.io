@@ -1,7 +1,6 @@
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { projectCategories, projects } from '../data/projects';
 import { normalize } from '../lib/utils';
 import ProjectCard from '../components/ProjectCard';
@@ -35,7 +34,6 @@ export default function Projects() {
   return (
     <>
       <PageHeader
-        eyebrow={t("Projects")}
         title={t("Research software & AI applications")}
         description={t("Tools for dependency-aware Web APIs, retrieval-augmented generation systems and other projects — from research prototypes to applications you can try.")}
       />
@@ -63,13 +61,11 @@ export default function Projects() {
         {filtered.length === 0 ? (
           <EmptyState>{t("No projects match your filters.")}</EmptyState>
         ) : (
-          <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((p) => (
                 <ProjectCard key={p.slug} project={p} />
               ))}
-            </AnimatePresence>
-          </motion.div>
+          </div>
         )}
       </section>
     </>

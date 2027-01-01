@@ -3,7 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { Check, Copy, Download, Loader2, Mail, MapPin, Send } from 'lucide-react';
 import { profile, socialLinks } from '../data/profile';
 import { SocialIcon } from '../components/BrandIcons';
-import { PageHeader, Reveal } from '../components/ui';
+import { PageHeader } from '../components/ui';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -53,13 +53,12 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        eyebrow={t("Contact")}
         title={t("Let's talk")}
         description={t("Research collaborations, AI engineering projects, speaking or just a question about my work — I'm happy to hear from you.")}
       />
       <section className="container-page grid gap-8 py-14 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-5">
-          <Reveal>
+          <div>
             <div className="card p-6">
               <p className="eyebrow mb-4">{t("Email")}</p>
               <div className="flex flex-wrap items-center gap-3">
@@ -75,15 +74,15 @@ export default function Contact() {
                 <MapPin size={15} aria-hidden /> {t(profile.location)}
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.05}>
+          <div>
             <div className="card p-6">
               <p className="eyebrow mb-4">{t("Profiles")}</p>
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {socialLinks.map((s) => (
                   <li key={s.platform}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-center gap-3 rounded-xl border border-border bg-bg px-3.5 py-2.5 transition hover:border-accent/50">
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-center gap-3 rounded-md border border-border bg-bg px-3.5 py-2.5 transition hover:border-accent/50">
                       <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-muted transition-colors group-hover:text-accent">
                         <SocialIcon platform={s.platform} size={17} />
                       </span>
@@ -95,7 +94,7 @@ export default function Contact() {
                   </li>
                 ))}
                 <li>
-                  <a href={profile.siteUrl} className="group flex min-h-14 items-center gap-3 rounded-xl border border-border bg-bg px-3.5 py-2.5 transition hover:border-accent/50">
+                  <a href={profile.siteUrl} className="group flex min-h-14 items-center gap-3 rounded-md border border-border bg-bg px-3.5 py-2.5 transition hover:border-accent/50">
                     <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-muted group-hover:text-accent">
                       <SocialIcon platform="website" size={17} />
                     </span>
@@ -110,10 +109,10 @@ export default function Contact() {
                 <Download size={16} aria-hidden /> {t("Download CV")}
               </a>
             </div>
-          </Reveal>
+          </div>
         </div>
 
-        <Reveal delay={0.08}>
+        <div>
           <form onSubmit={onSubmit} className="card p-6 sm:p-8" aria-describedby="form-note">
             <h2 className="text-2xl font-semibold">{t("Send a message")}</h2>
             <p id="form-note" className="mt-2 text-sm text-muted">
@@ -154,7 +153,7 @@ export default function Contact() {
               </p>
             </div>
           </form>
-        </Reveal>
+        </div>
       </section>
     </>
   );

@@ -14,7 +14,7 @@ export default function ProjectLinks({ project, size = 'sm', className }: { proj
   return (
     <div className={cn('flex flex-wrap gap-2', className)}>
       {demo && (
-        <a href={demo} {...ext} className={cn('btn-accent', sm)}>
+        <a href={demo} {...ext} className={cn(sm ? 'btn-ghost' : 'btn-accent', sm)}>
           <ExternalLink size={14} aria-hidden /> {t("Live Demo")}
         </a>
       )}

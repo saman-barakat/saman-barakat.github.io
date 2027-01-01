@@ -1,7 +1,5 @@
 import { useLanguage } from '../i18n/LanguageProvider';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import Link from './Link';
 import type { Project } from '../types';
 import ProjectLinks from './ProjectLinks';
 import { Chip } from './ui';
@@ -18,7 +16,7 @@ const statusColor: Record<string, string> = {
 export function StatusBadge({ status }: { status: string }) {
   const { t } = useLanguage();
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10.5px] font-medium text-white backdrop-blur">
+    <span className="inline-flex items-center gap-1.5 rounded bg-white px-2 py-0.5 text-[13px] font-medium text-[#14204a]">
       <span className={`size-1.5 rounded-full ${statusColor[status] ?? 'bg-slate-400'}`} />
       {t(status)}
     </span>
@@ -29,22 +27,15 @@ export default function ProjectCard({ project }: { project: Project }) {
   const { t } = useLanguage();
   const to = `/projects/${project.slug}`;
   return (
-    <motion.article
-      layout
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.3 }}
-      className="card group relative flex h-full flex-col overflow-hidden transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5"
-    >
-      <Link to={to} className="relative block aspect-[16/9] overflow-hidden bg-navy" tabIndex={-1} aria-hidden>
+    <article className="card flex h-full flex-col overflow-hidden">
+      <Link to={to} className="relative block aspect-[16/9] overflow-hidden bg-cobalt" tabIndex={-1} aria-hidden>
         {project.image && (
           <img
             src={project.image}
             alt=""
             loading="lazy"
             decoding="async"
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="size-full object-cover"
           />
         )}
         <div className="absolute left-3 top-3">
@@ -52,14 +43,13 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-5">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-accent-2">{t(project.categories[0])}</p>
-        <h3 className="mt-1.5 text-lg font-semibold">
-          <Link to={to} className="inline-flex items-start gap-1 hover:text-accent">
+        <p className="text-sm text-muted">{t(project.categories[0])}</p>
+        <h3 className="mt-1.5 text-xl font-bold">
+          <Link to={to} className="hover:text-accent">
             {t(project.title)}
-            <ArrowUpRight size={16} className="mt-1 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
           </Link>
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{t(project.summary)}</p>
+        <p className="mt-2 leading-relaxed text-muted">{t(project.summary)}</p>
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t("Technologies")}>
           {project.tech.slice(0, 5).map((tech) => (
             <li key={tech}>
@@ -74,6 +64,6 @@ export default function ProjectCard({ project }: { project: Project }) {
           <ProjectLinks project={project} />
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

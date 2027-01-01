@@ -1,8 +1,7 @@
 import { StrictMode, lazy } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/sora';
+import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/jetbrains-mono';
 import './index.css';
 import App, { type PageComponents } from './App';
@@ -10,6 +9,7 @@ import { LanguageProvider } from './i18n/LanguageProvider';
 import { ThemeProvider } from './hooks/useTheme';
 import { basenameFor, languageFromPath } from './lib/seo';
 
+if (window.location.pathname === '/es') window.history.replaceState(null, '', '/es/' + window.location.search + window.location.hash);
 const language = languageFromPath(window.location.pathname);
 const basename = basenameFor(language);
 const root = document.getElementById('root')!;

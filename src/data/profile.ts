@@ -1,4 +1,4 @@
-import type { Highlight, Interest, SocialLink } from '../types';
+import type { Interest, SocialLink } from '../types';
 
 /**
  * ─────────────────────────────────────────────────────────────
@@ -9,9 +9,7 @@ import type { Highlight, Interest, SocialLink } from '../types';
 export const profile = {
   name: 'Saman Barakat',
   firstName: 'Saman',
-  /** Shown under your name in the hero. */
-  roles: ['AI Engineer', 'LLM & RAG Systems', 'PhD in Computer Science'],
-  /** Short label used in the header and page titles. */
+  /** Shown under your name in the hero and footer. */
   shortTitle: 'AI Engineer & Researcher',
   location: 'Seville, Spain',
   email: 'saman.barakat@gmail.com',
@@ -24,11 +22,12 @@ export const profile = {
   /** Replace the file in /public/cv/ to update the downloadable CV. */
   cvUrl: '/cv/Saman_Barakat_CV.pdf',
 
-  /** Small status line with a green dot above your name (links to Contact). Set to '' to hide. */
+  /** Small status line below the hero buttons. Set to '' to hide. */
   currently: 'Open to new AI Engineering roles & research collaborations',
 
+  /** One or two sentences in the home page hero. The longer story is in `bio`. */
   intro:
-    'I am an AI Engineer and researcher working at the intersection of software engineering, artificial intelligence, large language models, and intelligent software systems. My work combines academic research with practical software development, focusing on building reliable, intelligent, and useful applications.',
+    'I build applications with large language models and retrieval (RAG), and I research how to make software and Web APIs more reliable.',
 
   /** About page biography. Each item is a paragraph. */
   bio: [
@@ -65,26 +64,14 @@ export const socialLinks: SocialLink[] = [
   { platform: 'twitter', label: 'X / Twitter', url: 'https://twitter.com/SamanAlias', handle: '@SamanAlias' },
 ];
 
-/**
- * Highlights strip on the home page. Values are plain text.
- * Tokens: {publications} is replaced with the number of entries in publications.ts,
- * {projects} with the number of entries in projects.ts, {posts} with the number of blog posts.
- */
-export const highlights: Highlight[] = [
-  { value: 'PhD', label: 'Computer Science, University of Seville' },
-  { value: '{publications}', label: 'Publications & preprints' },
-  { value: '{projects}', label: 'Open-source tools & AI applications' },
-  { value: '{posts}', label: 'Technical articles published' },
-];
-
-/** Research and professional interests (home page cards). Icons: see src/lib/icons.ts */
+/** Research and professional interests (home page cards). */
 export const interests: Interest[] = [
-  { title: 'AI Engineering', description: 'Designing, integrating and evaluating AI components inside real software systems.', icon: 'Cpu' },
-  { title: 'Large Language Models', description: 'Prompting, integration and systematic evaluation of LLMs for engineering tasks.', icon: 'BrainCircuit' },
-  { title: 'Retrieval-Augmented Generation', description: 'Document pipelines, embeddings, vector search and grounded question answering.', icon: 'Database' },
-  { title: 'Software Engineering', description: 'Rigorous methods and tools that make software more reliable and maintainable.', icon: 'Code' },
-  { title: 'AI for Software Testing', description: 'Using LLMs to automate and enhance software development and testing activities.', icon: 'TestTubes' },
-  { title: 'API Engineering', description: 'Specifying, analysing and enforcing inter-parameter dependencies in Web APIs.', icon: 'Plug' },
-  { title: 'Intelligent Software Systems', description: 'Software that reasons over specifications, data and context to assist people.', icon: 'Sparkles' },
-  { title: 'AI Agents & Multi-Agent Systems', description: 'Tool-using agents, orchestration frameworks and MCP-based integrations.', icon: 'Bot' },
+  { title: 'AI Engineering', description: 'Designing, integrating and evaluating AI components inside real software systems.' },
+  { title: 'Large Language Models', description: 'Prompting, integration and systematic evaluation of LLMs for engineering tasks.' },
+  { title: 'Retrieval-Augmented Generation', description: 'Document pipelines, embeddings, vector search and grounded question answering.' },
+  { title: 'Software Engineering', description: 'Rigorous methods and tools that make software more reliable and maintainable.' },
+  { title: 'AI for Software Testing', description: 'Using LLMs to automate and enhance software development and testing activities.' },
+  { title: 'API Engineering', description: 'Specifying, analysing and enforcing inter-parameter dependencies in Web APIs.' },
+  { title: 'Intelligent Software Systems', description: 'Software that reasons over specifications, data and context to assist people.' },
+  { title: 'AI Agents & Multi-Agent Systems', description: 'Tool-using agents, orchestration frameworks and MCP-based integrations.' },
 ];

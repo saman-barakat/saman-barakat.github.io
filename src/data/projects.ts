@@ -22,6 +22,8 @@ import type { Project } from '../types';
 export const projects: Project[] = [
   {
     slug: 'idl-tool-suite',
+    seoTitle: 'IDL Tool Suite: API parameter dependency tools',
+    seoDescription: 'Open-source tools to specify, validate and enforce inter-parameter dependencies in REST APIs and OpenAPI specifications, by Saman Barakat.',
     title: 'IDL Tool Suite',
     summary:
       'An open-source toolchain for specifying, validating and enforcing inter-parameter dependencies in REST APIs.',
@@ -60,6 +62,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'future-rag',
+    seoTitle: 'FUTURE-RAG: question answering with RAG',
+    seoDescription: 'A retrieval-augmented generation (RAG) system built with LlamaIndex, ChromaDB and FastAPI to answer questions about the FUTURE-AI guideline.',
     title: 'FUTURE-RAG',
     summary:
       'A modular Retrieval-Augmented Generation system that answers questions grounded in the FUTURE-AI guideline.',
@@ -88,6 +92,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'idlgen',
+    seoTitle: 'IDLGen: OpenAPI Generator extension',
+    seoDescription: 'Generate API clients and server stubs that validate inter-parameter dependencies, with an open-source extension of OpenAPI Generator.',
     title: 'IDLGen',
     summary:
       'An OpenAPI Generator extension that produces dependency-aware client and server stubs from IDL-annotated specifications.',
@@ -114,6 +120,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'idlplayground',
+    seoTitle: 'IDL Playground: API dependency editor',
+    seoDescription: 'Write and analyse inter-parameter dependencies for REST APIs in your browser, with no installation. A free web editor for IDL.',
     title: 'IDL Playground',
     summary: 'A web editor for writing and analysing API inter-parameter dependencies directly in the browser.',
     description: [
@@ -136,6 +144,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'idlreasoner',
+    seoTitle: 'IDL Reasoner API: request validation',
+    seoDescription: 'Validate API requests against inter-parameter dependencies in real time and get automated corrections. Open-source web API in Java.',
     title: 'IDL Reasoner API',
     summary: 'A web API for real-time validation of requests against inter-parameter dependencies, with automated corrections.',
     description: [
@@ -162,6 +172,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'dependency-aware-api-gateway',
+    seoTitle: 'IDL Gateway: dependency-aware API gateway',
+    seoDescription: 'A Spring Cloud Gateway extension that rejects API requests with invalid parameter combinations before they reach the backend.',
     title: 'IDL Gateway',
     summary: 'A dependency-aware API gateway that validates inter-parameter dependencies before requests reach the backend.',
     description: [

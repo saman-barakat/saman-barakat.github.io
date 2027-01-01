@@ -1,7 +1,6 @@
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import Header from './Header';
 import Footer from './Footer';
 
@@ -14,7 +13,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     if (hash) {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         return;
       }
     }
@@ -27,16 +26,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         {t("Skip to content")}
       </a>
       <Header />
-      <motion.main
-        id="main"
-        key={pathname}
-        initial={false}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="flex-1"
-      >
+      <main id="main" key={pathname} className="flex-1">
         {children}
-      </motion.main>
+      </main>
       <Footer />
     </div>
   );

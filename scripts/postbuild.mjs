@@ -1,12 +1,15 @@
 // Use the very same React app for static rendering and browser navigation.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render, pageSeo, localizedPath, routes, jsonLd, SITE } from '../.prerender/entry-server.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const template = readFileSync(join(dist, 'index.html'), 'utf8');
+const textFont = readdirSync(join(dist, 'assets')).find(file => /^archivo-latin-wdth-normal-.*\.woff2$/.test(file));
+if (!textFont) throw new Error('Main font not found in dist/assets; update the preload in scripts/postbuild.mjs');
+const template = readFileSync(join(dist, 'index.html'), 'utf8')
+  .replace('<!-- SEO_HEAD -->', `<link rel="preload" href="/assets/${textFont}" as="font" type="font/woff2" crossorigin>\n    <!-- SEO_HEAD -->`);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const meta = (attr, key, value) => `<meta ${attr}="${esc(key)}" content="${esc(value)}">`;
 function makeHead(seo, lang) {
@@ -16,7 +19,7 @@ function makeHead(seo, lang) {
     meta('name', 'robots', seo.indexable ? 'index, follow' : 'noindex, follow'),
     ...(seo.indexable ? [`<link rel="canonical" href="${esc(seo.canonical)}">`] : []),
     ...seo.alternates.map(a => `<link rel="alternate" hreflang="${a.lang}" href="${esc(a.href)}">`),
-    ...Object.entries({'og:type': seo.type, 'og:site_name': 'Saman Barakat', 'og:title': seo.title, 'og:description': seo.description, 'og:url': seo.canonical, 'og:image': seo.image, 'og:image:width': '1200', 'og:image:height': '630', 'og:locale': seo.locale}).map(([k,v]) => meta('property', k, v)),
+    ...Object.entries({'og:type': seo.type, 'og:site_name': 'Saman Barakat', 'og:title': seo.title, 'og:description': seo.description, 'og:url': seo.canonical, 'og:image': seo.image, 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': seo.title, 'og:locale': seo.locale}).map(([k,v]) => meta('property', k, v)),
     ...(seo.alternates.length ? [meta('property', 'og:locale:alternate', lang === 'en' ? 'es_ES' : 'en_GB')] : []),
     ...Object.entries({'twitter:card':'summary_large_image', 'twitter:site':'@SamanAlias', 'twitter:title':seo.title, 'twitter:description':seo.description, 'twitter:image':seo.image}).map(([k,v]) => meta('name', k,v)),
     ...(seo.schema ? [`<script id="page-schema" type="application/ld+json">${jsonLd(seo.schema)}</script>`] : []),

@@ -6,7 +6,7 @@ Built with React, TypeScript, Vite and Tailwind CSS. Every push to `main` is bui
 
 ## Run locally
 
-Requires Node.js 20 or newer.
+Requires Node.js 22.18 or newer.
 
 ```bash
 npm install
@@ -20,7 +20,7 @@ All content is in `src/data/` and `public/`. Edit a file, commit, push — the s
 
 | To change | Edit |
 | --- | --- |
-| Name, title, intro, bio, status line, email, social links, highlights | `src/data/profile.ts` |
+| Name, title, intro, bio, status line, email, social links | `src/data/profile.ts` |
 | Projects | `src/data/projects.ts` |
 | Publications | `src/data/publications.ts` |
 | Experience and education | `src/data/experience.ts` |
@@ -46,6 +46,8 @@ Add an entry to `src/data/projects.ts`. Link buttons only appear for links that 
   image: '/images/projects/my-project.png',
   featured: true,
   links: { github: 'https://github.com/…', demo: '', docs: '', paper: '' },
+  seoTitle: 'My Project: what it does',      // search result title, optional
+  seoDescription: 'Up to 155 characters.',   // search result text, optional
 },
 ```
 
@@ -86,7 +88,7 @@ Add an entry to `src/data/publications.ts`. It is grouped by year and included i
 
 ### Status line on the home page
 
-The line above your name (green dot) is `currently` in `src/data/profile.ts`. Set it to `''` to hide it.
+The line below the home page buttons is `currently` in `src/data/profile.ts`. Set it to `''` to hide it.
 
 ### Contact form
 
@@ -107,8 +109,8 @@ Publication titles retain the original English title below the Spanish translati
 and citations always use the original bibliographic data. External articles and
 the CV PDF remain in their original language.
 
-Run `node scripts/check-i18n.mjs` with Node.js 22.18+ to check that the main
-portfolio content has Spanish translations.
+`npm run verify:i18n` (Node.js 22.18+, also part of the build) checks that the
+portfolio content, interface text and search titles have Spanish translations.
 
 ## Search engine optimization and languages
 
