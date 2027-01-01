@@ -3,6 +3,7 @@ import Link from './Link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '../types';
+import ProjectCover from './ProjectCover';
 import ProjectLinks from './ProjectLinks';
 import { Chip } from './ui';
 
@@ -39,13 +40,7 @@ export default function ProjectCard({ project }: { project: Project }) {
     >
       <Link to={to} className="relative block aspect-[16/9] overflow-hidden bg-navy" tabIndex={-1} aria-hidden>
         {project.image && (
-          <img
-            src={project.image}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
+          <ProjectCover project={project} className="size-full transition-transform duration-500 group-hover:scale-[1.03]" />
         )}
         <div className="absolute left-3 top-3">
           <StatusBadge status={project.status} />

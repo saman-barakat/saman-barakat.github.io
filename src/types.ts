@@ -54,6 +54,8 @@ export interface Project {
   year?: string;
   /** Path inside /public, e.g. /images/projects/my-project.svg */
   image?: string;
+  /** Optional short MP4 in /public/animations that starts and ends on `image` */
+  animation?: string;
   links: ProjectLinks;
   /** Extra repositories / websites listed on the project page */
   repositories?: { label: string; url: string }[];
