@@ -14,6 +14,9 @@ import type { Project } from '../types';
  *  image: put a file in /public/images/projects/ and reference it
  *         as '/images/projects/<file>'. SVG, PNG, JPG and WebP work.
  *
+ *  animation (optional): a short video of the same illustration, rendered
+ *         from /animations. It plays once when the card scrolls into view.
+ *
  *  featured: true → shown on the home page (keep 3–4 featured).
  * ─────────────────────────────────────────────────────────────
  */
@@ -41,6 +44,7 @@ export const projects: Project[] = [
     status: 'Stable',
     year: '2021–2025',
     image: '/images/projects/idl-tool-suite.svg',
+    animation: '/animations/idl-tool-suite.mp4',
     context: 'PhD research · SCORE Lab, University of Seville',
     featured: true,
     links: {
@@ -79,6 +83,7 @@ export const projects: Project[] = [
     status: 'In development',
     year: '2026',
     image: '/images/projects/future-rag.svg',
+    animation: '/animations/future-rag.mp4',
     context: 'BCN-AIM · University of Barcelona',
     featured: true,
     links: {
@@ -105,6 +110,7 @@ export const projects: Project[] = [
     status: 'Research prototype',
     year: '2022–2023',
     image: '/images/projects/idlgen.svg',
+    animation: '/animations/idlgen.mp4',
     context: 'Part of the IDL Tool Suite',
     featured: true,
     links: {
@@ -126,6 +132,7 @@ export const projects: Project[] = [
     status: 'Stable',
     year: '2023',
     image: '/images/projects/idlplayground.svg',
+    animation: '/animations/idlplayground.mp4',
     context: 'Part of the IDL Tool Suite',
     featured: true,
     links: {
@@ -153,6 +160,7 @@ export const projects: Project[] = [
     status: 'Stable',
     year: '2021–2025',
     image: '/images/projects/idlreasoner.svg',
+    animation: '/animations/idlreasoner.mp4',
     context: 'Part of the IDL Tool Suite',
     links: {
       github: 'https://github.com/saman-barakat/IDLReasonerAPI',
@@ -174,6 +182,7 @@ export const projects: Project[] = [
     status: 'Research prototype',
     year: '2023–2025',
     image: '/images/projects/api-gateway.svg',
+    animation: '/animations/api-gateway.mp4',
     context: 'Part of the IDL Tool Suite',
     links: {
       github: 'https://github.com/saman-barakat/IDLGateway',

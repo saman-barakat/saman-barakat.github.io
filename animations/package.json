@@ -1,0 +1,22 @@
+{
+  "name": "project-animations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.553",
+    "@remotion/cli": "4.0.553",
+    "@remotion/renderer": "4.0.553",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.553"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.3",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}

@@ -49,6 +49,23 @@ Add an entry to `src/data/projects.ts`. Link buttons only appear for links that 
 },
 ```
 
+### Project animations
+
+The project illustrations are animated with [Remotion](https://www.remotion.dev/).
+The scenes live in `animations/`, which has its own dependencies; the website only
+uses the rendered files in `public/animations/`, set per project with `animation`
+in `src/data/projects.ts`. Leave that field out to show a still image.
+
+```bash
+cd animations
+npm install
+npm run studio               # preview and edit
+npm run render               # render all, or: npm run render -- idlgen
+```
+
+Each scene starts and ends on the same picture as the SVG in
+`public/images/projects/`, so update both when you change one.
+
 ### Add a publication
 
 Add an entry to `src/data/publications.ts`. It is grouped by year and included in search, filters and BibTeX export automatically.
